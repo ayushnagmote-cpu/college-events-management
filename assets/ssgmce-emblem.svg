@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="crestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#143154"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#crestGrad)" stroke="url(#goldGrad)" stroke-width="4"/>
+  <circle cx="60" cy="60" r="47" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <path d="M60 22 L92 36 L60 50 L28 36 Z" fill="url(#goldGrad)"/>
+  <path d="M40 43 V62 C40 70 49 76 60 76 C71 76 80 70 80 62 V43 L60 52 Z" fill="#ffffff" opacity="0.95"/>
+  <rect x="88" y="38" width="3" height="22" fill="#fbbf24"/>
+  <circle cx="89.5" cy="62" r="3.5" fill="#ea580c"/>
+  <text x="60" y="96" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1.2">SSGMCE</text>
+</svg>
