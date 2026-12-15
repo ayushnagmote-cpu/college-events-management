@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>Organizer Hub &amp; Admin Console | SSGMCE Campus Pulse</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="ssgmce-theme.css">
+  <script src="seed-data.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-50">
+    <div class="ssgmce-header-shell border-b border-white/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <img src="/assets/ssgmce-original-logo.svg" alt="SSGMCE" class="w-8 h-8 rounded bg-white p-0.5">
+          <div>
+            <span class="text-[11px] font-semibold text-orange-200/95">Shri Gajanan Shikshan Sanstha's</span>
+            <span class="font-extrabold font-display text-white block sm:inline sm:ml-2">Shri Sant Gajanan Maharaj College of Engineering, Shegaon</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="px-2 py-0.5 rounded bg-white/95 flex items-center"><img src="/assets/naac-aplus.png" alt="NAAC A+" class="h-6 w-auto"></div>
+          <a href="https://www.ssgmce.ac.in/" target="_blank" rel="noopener" class="ssgmce-quick-pill px-2.5 py-0.5 rounded-full text-[11px] font-semibold">ssgmce.ac.in ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ssgmce-navbar">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#143154] to-[#1d4ed8] flex items-center justify-center text-white text-base shadow">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <span class="text-base font-extrabold font-display text-[#143154]">CAMPUS<span class="text-[#d96b27]">PULSE</span></span>
+            <span class="text-[11px] text-slate-500 block leading-none">Faculty &amp; Organizer Console</span>
+          </div>
+        </a>
+
+        <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-semibold">
+          <a href="index.html" class="px-3 py-1.5 rounded-lg text-slate-700 hover:text-[#1d4ed8] hover:bg-slate-100 transition-colors">
+            <i class="fa-solid fa-compass mr-1"></i> Explore Events
+          </a>
+          <a href="student-portal.html" class="px-3 py-1.5 rounded-lg text-slate-700 hover:text-[#1d4ed8] hover:bg-slate-100 transition-colors">
+            <i class="fa-solid fa-ticket mr-1"></i> Student Portal
+          </a>
+          <a href="organizer.html" class="px-3 py-1.5 rounded-lg text-[#1d4ed8] bg-blue-50 border-b-2 border-[#ea580c] font-bold">
+            <i class="fa-solid fa-sliders mr-1"></i> Organizer Hub
+          </a>
+          <a href="verify.html" class="px-3 py-1.5 rounded-lg text-amber-800 bg-amber-50 border border-amber-200 hover:bg-amber-100">
+            <i class="fa-solid fa-award mr-1 text-[#ea580c]"></i> Verify Cert
+          </a>
+          <a href="report.html" class="px-3 py-1.5 rounded-lg bg-[#143154] text-white hover:bg-[#1d4ed8]">
+            <i class="fa-solid fa-book-bookmark mr-1"></i> Project Report
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow space-y-8 w-full">
+
+    <div class="ssgmce-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-[#1d4ed8] border border-blue-200">
+            SSGMCE Event Management &amp; Participation Control
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-[#143154] font-display mt-2">Centralized Organizer Command Center</h1>
+          <p class="text-xs text-slate-500 mt-1">Manage attendee registrations, perform gate check-in scanning, publish events, and export CSV data.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="openCreateModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1d4ed8] hover:bg-[#1e40af] text-white shadow flex items-center gap-1.5">
+            <i class="fa-solid fa-plus-circle"></i> + Create New Event
+          </button>
+          <button onclick="exportCSV()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow flex items-center gap-1.5">
+            <i class="fa-solid fa-file-csv"></i> Export Registrations CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <span class="text-xs text-slate-600 font-bold">Active Events</span>
+          <div class="text-2xl font-black text-[#143154] font-display mt-1" id="kpiEvents">8</div>
+          <span class="text-[10px] text-slate-500">Scheduled across SSGMCE</span>
+        </div>
+        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4">
+          <span class="text-xs text-slate-600 font-bold">Total Applicants</span>
+          <div class="text-2xl font-black text-[#1d4ed8] font-display mt-1" id="kpiRegistrations">6</div>
+          <span class="text-[10px] text-emerald-600 font-semibold"><i class="fa-solid fa-arrow-trend-up"></i> Live records</span>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+          <span class="text-xs text-slate-600 font-bold">Verified Checked-In</span>
+          <div class="text-2xl font-black text-emerald-600 font-display mt-1" id="kpiPresent">4</div>
+          <span class="text-[10px] text-slate-500">Via QR Gate Scanner</span>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+          <span class="text-xs text-slate-600 font-bold">Average Turnout</span>
+          <div class="text-2xl font-black text-[#ea580c] font-display mt-1" id="kpiTurnout">66.7%</div>
+          <span class="text-[10px] text-slate-500">Across 7 departments</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Scanner & Check-In Simulation -->
+    <div class="ssgmce-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Module 5: Participation Tracking</span>
+        <h2 class="text-xl font-extrabold text-[#143154] font-display mt-1 flex items-center gap-2">
+          <i class="fa-solid fa-qrcode text-emerald-600"></i> Live Gate Check-In &amp; Attendance Verification
+        </h2>
+        <p class="text-xs text-slate-500">Scan student pass QR code or enter roll number to immediately log attendance and unlock certificates.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 relative aspect-video rounded-2xl bg-[#0a1d34] border-2 border-dashed border-emerald-400/60 flex flex-col items-center justify-center p-4 overflow-hidden">
+          <div class="scanner-laser"></div>
+          <i class="fa-solid fa-camera text-3xl text-slate-400 mb-2"></i>
+          <span class="text-xs text-slate-200 font-medium">Digital QR Camera Active</span>
+          <span class="text-[10px] text-emerald-400 font-mono mt-0.5">Ready to scan student ticket pass</span>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Enter Student Roll Number:</label>
+            <div class="flex gap-2">
+              <input type="text" id="scanInput" placeholder="e.g. 23CS101"
+                     class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-sm text-slate-900 font-mono uppercase focus:outline-none focus:border-emerald-600">
+              <button onclick="handleScanSubmit()" class="px-5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow">
+                <i class="fa-solid fa-check mr-1"></i> Verify Check-In
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <span class="text-[11px] text-slate-500 block mb-1.5 font-bold">1-Click Test Scans:</span>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button onclick="quickScan('23CS101')" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1d4ed8] border border-blue-200 font-mono">⚡ 23CS101 (Rohit - CSE)</button>
+              <button onclick="quickScan('22IT204')" class="px-3 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 font-mono">⚡ 22IT204 (Sneha - IT)</button>
+              <button onclick="quickScan('21ME305')" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-mono">⚡ 21ME305 (Aman - ME)</button>
+              <button onclick="quickScan('23EE108')" class="px-3 py-1.5 rounded-lg bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 font-mono">⚡ 23EE108 (Pooja - EE)</button>
+            </div>
+          </div>
+
+          <div id="scanResult" class="hidden rounded-xl border border-emerald-300 bg-emerald-50 p-4 space-y-1 text-xs"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Registrations Management Table -->
+    <div class="ssgmce-card rounded-3xl p-6 sm:p-8 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-[#143154] font-display ssgmce-section-title">Student Registration Registry</h2>
+          <p class="text-xs text-slate-500 mt-2">Search, verify, approve, and manage attendee records across all SSGMCE events.</p>
+        </div>
+        <input type="text" id="searchTable" oninput="renderTable()" placeholder="Search student or roll no..."
+               class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#1d4ed8]">
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-[#143154] text-white uppercase font-semibold text-[11px]">
+            <tr>
+              <th class="px-4 py-3">Reg ID</th>
+              <th class="px-4 py-3">Student Name &amp; Roll</th>
+              <th class="px-4 py-3">Event Applied</th>
+              <th class="px-4 py-3">Department</th>
+              <th class="px-4 py-3">Type</th>
+              <th class="px-4 py-3">Status</th>
+              <th class="px-4 py-3">Attendance</th>
+              <th class="px-4 py-3 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-200 text-slate-700"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- CREATE EVENT MODAL -->
+  <div id="createEventModal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-xl w-full border border-slate-200 shadow-2xl p-6 space-y-4 my-8 text-slate-800">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 class="text-lg font-extrabold text-[#143154] font-display flex items-center gap-2">
+          <i class="fa-solid fa-calendar-plus text-[#1d4ed8]"></i> Create New SSGMCE Event
+        </h3>
+        <button onclick="closeCreateModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="handleCreateEventSubmit(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block text-slate-700 font-bold mb-1">Event Title *</label>
+          <input type="text" id="orgNewEventTitle" required placeholder="e.g. TechFest Innovation Summit 2026"
+                 class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-[#1d4ed8]">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">Category *</label>
+            <select id="orgNewEventCategory" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900">
+              <option value="Technical">Technical</option>
+              <option value="Cultural">Cultural</option>
+              <option value="Workshop">Workshop</option>
+              <option value="Sports">Sports</option>
+              <option value="Seminar">Seminar</option>
+              <option value="Competition">Competition</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">Department *</label>
+            <select id="orgNewEventDept" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900">
+              <option value="Computer Science and Engineering">Computer Science and Engineering</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Electronics and Telecommunication Engg.">Electronics and Telecommunication Engg.</option>
+              <option value="Electrical Engineering (Electronics & Power)">Electrical Engineering (Electronics &amp; Power)</option>
+              <option value="Mechanical Engineering">Mechanical Engineering</option>
+              <option value="Master of Business Administration (MBA)">Master of Business Administration (MBA)</option>
+              <option value="Applied Science and Humanities">Applied Science and Humanities</option>
+              <option value="Campus Wide">Campus Wide</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">Event Date *</label>
+            <input type="date" id="orgNewEventDate" required value="2026-04-20"
+                   class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900">
+          </div>
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">Timing *</label>
+            <input type="text" id="orgNewEventTime" required value="10:00 AM - 04:00 PM"
+                   class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">Venue *</label>
+            <input type="text" id="orgNewEventVenue" required placeholder="e.g. Main Auditorium"
+                   class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900">
+          </div>
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">Max Capacity *</label>
+            <input type="number" id="orgNewEventCapacity" required min="10" value="150"
+                   class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900">
+          </div>
+        </div>
+        <div>
+          <label class="block text-slate-700 font-bold mb-1">Organizer / Coordinator *</label>
+          <input type="text" id="orgNewEventOrganizer" required placeholder="e.g. Prof. S. K. Sharma"
+                 class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900">
+        </div>
+        <div>
+          <label class="block text-slate-700 font-bold mb-1">Description *</label>
+          <textarea id="orgNewEventDesc" required rows="2" placeholder="Short overview of event goals and rules..."
+                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-slate-900 focus:outline-none focus:border-[#1d4ed8]"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-200">
+          <button type="button" onclick="closeCreateModal()" class="px-4 py-2 rounded-xl font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl font-bold bg-[#1d4ed8] hover:bg-[#1e40af] text-white shadow">Publish Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="ssgmce-footer py-6 border-t border-white/10 text-center text-xs text-slate-300 space-y-1">
+    <div>&copy; 2026 SSGMCE Shegaon, Buldhana, Maharashtra. All Rights Reserved.</div>
+    <div class="text-[11px] text-slate-400">Developed by the Students of CSE Department, SSGMCE Shegaon &bull; principal@ssgmce.ac.in</div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'cems_registrations';
+    const EVENTS_KEY = 'cems_events';
+
+    const seeded = window.CEMS_SEED ? window.CEMS_SEED.ensureSeeded(false) : { events: [], registrations: [] };
+    let regs = seeded.registrations;
+    let events = seeded.events;
+
+    function openCreateModal() { document.getElementById('createEventModal').classList.remove('hidden'); }
+    function closeCreateModal() { document.getElementById('createEventModal').classList.add('hidden'); }
+
+    function handleCreateEventSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById('orgNewEventTitle').value.trim();
+      const category = document.getElementById('orgNewEventCategory').value;
+      const dept = document.getElementById('orgNewEventDept').value;
+      const date = document.getElementById('orgNewEventDate').value;
+      const time = document.getElementById('orgNewEventTime').value.trim();
+      const venue = document.getElementById('orgNewEventVenue').value.trim();
+      const capacity = parseInt(document.getElementById('orgNewEventCapacity').value, 10) || 100;
+      const organizer = document.getElementById('orgNewEventOrganizer').value.trim();
+      const desc = document.getElementById('orgNewEventDesc').value.trim();
+
+      events.unshift({
+        id: 'evt-' + Date.now(),
+        title, category, department: dept, date, endDate: date, time, venue,
+        image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80',
+        description: desc, organizer, contact: 'events@ssgmce.ac.in',
+        capacity, registeredCount: 0, fee: 'Free (College Sponsored)', status: 'Registration Open',
+        rules: ['Open to all eligible SSGMCE students', 'College ID card mandatory'],
+        schedule: [
+          { time: time.split('-')[0].trim(), title: 'Event Commencement & Welcome' },
+          { time: time.split('-')[1] ? time.split('-')[1].trim() : '04:00 PM', title: 'Conclusion & Certificate Distribution' }
+        ]
+      });
+
+      localStorage.setItem(EVENTS_KEY, JSON.stringify(events));
+      closeCreateModal();
+      e.target.reset();
+      renderTable();
+      alert('Event "' + title + '" published successfully!');
+    }
+
+    function renderTable() {
+      const q = (document.getElementById('searchTable').value || '').toLowerCase();
+      const filtered = regs.filter(r => r.studentName.toLowerCase().includes(q) || r.rollNo.toLowerCase().includes(q));
+
+      document.getElementById('kpiEvents').textContent = events.length;
+      document.getElementById('kpiRegistrations').textContent = regs.length;
+      const attended = regs.filter(r => r.attended).length;
+      document.getElementById('kpiPresent').textContent = attended;
+      document.getElementById('kpiTurnout').textContent = regs.length > 0 ? ((attended / regs.length) * 100).toFixed(1) + '%' : '0%';
+
+      const tbody = document.getElementById('tableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-6 text-slate-500">No student registration records match criteria.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => `
+        <tr class="hover:bg-blue-50/50 transition-colors">
+          <td class="px-4 py-3 font-mono text-[11px] text-slate-500">${r.id}</td>
+          <td class="px-4 py-3"><strong class="text-[#143154] block">${r.studentName}</strong><span class="font-mono text-[#1d4ed8] font-bold text-[11px]">${r.rollNo}</span></td>
+          <td class="px-4 py-3 text-slate-700">${r.eventTitle}</td>
+          <td class="px-4 py-3 text-slate-600">${r.department}</td>
+          <td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">${r.type}</span></td>
+          <td class="px-4 py-3">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${r.status === 'Confirmed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${r.status}</span>
+          </td>
+          <td class="px-4 py-3">
+            <button onclick="toggleAttendance('${r.id}')" class="px-2 py-1 rounded text-[10px] font-bold ${r.attended ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-600 border border-slate-200'}">
+              ${r.attended ? '<i class="fa-solid fa-check mr-1"></i> Present' : '<i class="fa-regular fa-circle mr-1"></i> Absent'}
+            </button>
+          </td>
+          <td class="px-4 py-3 text-right">
+            <button onclick="deleteReg('${r.id}')" class="text-slate-400 hover:text-rose-600 p-1"><i class="fa-solid fa-trash-can"></i></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleAttendance(id) {
+      const reg = regs.find(r => r.id === id);
+      if (reg) {
+        reg.attended = !reg.attended;
+        reg.checkedInAt = reg.attended ? new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : null;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(regs));
+        renderTable();
+      }
+    }
+
+    function deleteReg(id) {
+      if (confirm('Delete registration record?')) {
+        regs = regs.filter(r => r.id !== id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(regs));
+        renderTable();
+      }
+    }
+
+    function quickScan(roll) {
+      document.getElementById('scanInput').value = roll;
+      handleScanSubmit();
+    }
+
+    function handleScanSubmit() {
+      const roll = (document.getElementById('scanInput').value || '').trim().toUpperCase();
+      const reg = regs.find(r => r.rollNo === roll);
+      const res = document.getElementById('scanResult');
+
+      if (!reg) {
+        alert('Student with Roll No ' + roll + ' not found in registration database.');
+        return;
+      }
+
+      reg.attended = true;
+      reg.checkedInAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(regs));
+      renderTable();
+
+      res.className = 'rounded-xl border border-emerald-300 bg-emerald-50 p-4 space-y-1 text-xs';
+      res.innerHTML = `
+        <div class="flex items-center gap-2 text-emerald-700 font-bold"><i class="fa-solid fa-circle-check"></i> ATTENDANCE VERIFIED</div>
+        <div class="text-[#143154] font-extrabold text-sm">${reg.studentName} (${reg.rollNo})</div>
+        <div class="text-slate-700">Event: <strong>${reg.eventTitle}</strong> • Checked in at ${reg.checkedInAt}</div>
+      `;
+      res.classList.remove('hidden');
+
+      if (typeof confetti === 'function') confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+    }
+
+    function exportCSV() {
+      let csv = 'RegID,StudentName,RollNo,EventTitle,Department,Status,Attended,CheckedInAt\n';
+      regs.forEach(r => {
+        csv += `${r.id},"${r.studentName}",${r.rollNo},"${r.eventTitle}","${r.department}",${r.status},${r.attended ? 'Present' : 'Absent'},${r.checkedInAt || 'N/A'}\n`;
+      });
+      const link = document.createElement('a');
+      link.href = encodeURI('data:text/csv;charset=utf-8,' + csv);
+      link.download = 'SSGMCE_College_Event_Registrations.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    window.addEventListener('DOMContentLoaded', renderTable);
+  </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>Placements &amp; Training Cell | SSGMCE Shegaon</title>
+  <link rel="icon" href="/assets/ssgmce-original-logo.svg" type="image/svg+xml">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="ssgmce-theme.css">
+  <script src="seed-data.js"></script>
+  <script src="ssgmce-layout.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="ssgmce-shared-header"></div>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 flex-grow space-y-8 w-full">
+    <section class="ssgmce-card rounded-3xl p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">TCS Top Priority College (2025) &bull; 50+ Recruiters</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-[#143154] font-display mt-2">Training &amp; Placement Cell (SSGMCE)</h1>
+          <p class="text-xs text-slate-600 mt-1">TPO: <strong>Prof. Adesh B. Solanke</strong> &bull; placements@ssgmce.ac.in &bull; +91-9422-926420</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4"><div class="text-2xl font-black text-[#1d4ed8]">85%+</div><div class="text-xs text-slate-600 font-semibold">Placement Rate</div></div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4"><div class="text-2xl font-black text-emerald-700">200+</div><div class="text-xs text-slate-600 font-semibold">Placed Annually</div></div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4"><div class="text-2xl font-black text-[#ea580c]">&#8377;3.4 LPA</div><div class="text-xs text-slate-600 font-semibold">Average CTC</div></div>
+        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4"><div class="text-2xl font-black text-[#143154]">&#8377;15 LPA</div><div class="text-xs text-slate-600 font-semibold">Highest Package</div></div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 ssgmce-card rounded-3xl p-6 space-y-4">
+        <h2 class="text-xl font-extrabold text-[#143154] font-display ssgmce-section-title">2025-26 Department-Wise Placements</h2>
+        <div class="relative h-72"><canvas id="placementChart"></canvas></div>
+      </div>
+      <div class="lg:col-span-5 ssgmce-card rounded-3xl p-6 space-y-4">
+        <h2 class="text-xl font-extrabold text-[#143154] font-display ssgmce-section-title">Major Recruiters</h2>
+        <div id="recList" class="flex flex-wrap gap-2.5 pt-2"></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600 space-y-1.5">
+          <strong class="text-[#143154] block">T&amp;P Cell Services:</strong>
+          <p>Aptitude &amp; technical skill training, mock interviews, summer/winter internships, career guidance cell, and continued placement support for alumni.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="ssgmce-shared-footer"></div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      window.SSGMCE_LAYOUT.init('placements');
+      const p = window.CEMS_SEED.OFFICIAL_INSTITUTION_DATA.placements;
+      document.getElementById('recList').innerHTML = (window.CEMS_SEED.RECRUITERS || []).map(r =>
+        `<span class="px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 font-extrabold text-[#143154] text-xs">${r}</span>`
+      ).join('');
+      const ctx = document.getElementById('placementChart');
+      if (ctx && typeof Chart === 'function') {
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: p.dept2025_26.map(d => d.dept),
+            datasets: [{ label: 'Students Placed (2025-26)', data: p.dept2025_26.map(d => d.placed), backgroundColor: ['#1d4ed8', '#ea580c', '#143154', '#10b981', '#f59e0b', '#06b6d4'], borderRadius: 8 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>Public Certificate Verification Portal | SSGMCE Campus Pulse</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="ssgmce-theme.css">
+  <script src="seed-data.js"></script>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <header class="sticky top-0 z-50">
+    <div class="ssgmce-header-shell border-b border-white/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <img src="/assets/ssgmce-original-logo.svg" alt="SSGMCE" class="w-8 h-8 rounded bg-white p-0.5">
+          <div>
+            <span class="text-[11px] font-semibold text-orange-200/95">Shri Gajanan Shikshan Sanstha's</span>
+            <span class="font-extrabold font-display text-white block sm:inline sm:ml-2">Shri Sant Gajanan Maharaj College of Engineering, Shegaon</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="px-2 py-0.5 rounded bg-white/95 flex items-center"><img src="/assets/naac-aplus.png" alt="NAAC A+" class="h-6 w-auto"></div>
+          <a href="https://www.ssgmce.ac.in/" target="_blank" rel="noopener" class="ssgmce-quick-pill px-2.5 py-0.5 rounded-full text-[11px] font-semibold">ssgmce.ac.in ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ssgmce-navbar">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#ea580c] to-amber-500 flex items-center justify-center text-white text-base shadow">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <div>
+            <span class="text-base font-extrabold font-display text-[#143154]">CAMPUS<span class="text-[#d96b27]">PULSE</span></span>
+            <span class="text-[11px] text-slate-500 block leading-none">Official SSGMCE Certificate Verifier</span>
+          </div>
+        </a>
+
+        <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-semibold">
+          <a href="index.html" class="px-3 py-1.5 rounded-lg text-slate-700 hover:text-[#1d4ed8] hover:bg-slate-100 transition-colors">
+            <i class="fa-solid fa-compass mr-1"></i> Explore Events
+          </a>
+          <a href="student-portal.html" class="px-3 py-1.5 rounded-lg text-slate-700 hover:text-[#1d4ed8] hover:bg-slate-100 transition-colors">
+            <i class="fa-solid fa-ticket mr-1"></i> Student Passes
+          </a>
+          <a href="organizer.html" class="px-3 py-1.5 rounded-lg text-slate-700 hover:text-[#1d4ed8] hover:bg-slate-100 transition-colors">
+            <i class="fa-solid fa-sliders mr-1"></i> Organizer Hub
+          </a>
+          <a href="report.html" class="px-3 py-1.5 rounded-lg bg-[#143154] text-white hover:bg-[#1d4ed8]">
+            <i class="fa-solid fa-book-bookmark mr-1"></i> Project Report
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 py-12 flex-grow w-full space-y-6">
+    <div class="text-center space-y-2">
+      <div class="w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200 text-[#ea580c] flex items-center justify-center text-2xl mx-auto shadow-md">
+        <i class="fa-solid fa-shield-check"></i>
+      </div>
+      <h1 class="text-3xl font-extrabold text-[#143154] font-display">Certificate Verification Portal</h1>
+      <p class="text-xs text-slate-600 max-w-md mx-auto">
+        Verify the authenticity of digital certificates issued by Shri Sant Gajanan Maharaj College of Engineering, Shegaon for campus events and hackathons.
+      </p>
+    </div>
+
+    <div class="ssgmce-card rounded-2xl p-6 space-y-4">
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1.5">Enter Certificate ID (Printed on bottom of Certificate):</label>
+        <div class="flex gap-2">
+          <input type="text" id="certInput" placeholder="e.g. CERT-PURSUIT-2026-101" value="CERT-PURSUIT-2026-101"
+                 class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 font-mono uppercase focus:outline-none focus:border-[#1d4ed8]">
+          <button onclick="checkCert()" class="px-6 py-2.5 bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold rounded-xl text-xs transition-colors shadow">
+            Verify Now
+          </button>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-slate-500">
+        Try sample IDs:
+        <button onclick="setSample('CERT-PURSUIT-2026-101')" class="text-[#ea580c] underline font-mono font-semibold">CERT-PURSUIT-2026-101</button> or
+        <button onclick="setSample('CERT-PARISH-2026-102')" class="text-[#ea580c] underline font-mono font-semibold">CERT-PARISH-2026-102</button>
+      </div>
+
+      <div id="resultBox" class="hidden rounded-xl border p-5 space-y-3"></div>
+    </div>
+  </main>
+
+  <footer class="ssgmce-footer py-6 border-t border-white/10 text-center text-xs text-slate-300 space-y-1">
+    <div>&copy; 2026 SSGMCE Shegaon, Buldhana, Maharashtra. All Rights Reserved.</div>
+    <div class="text-[11px] text-slate-400">Developed by the Students of CSE Department, SSGMCE Shegaon &bull; Official Digital Verification Service</div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'cems_registrations';
+    const defaultRecords = (window.CEMS_SEED && window.CEMS_SEED.INITIAL_REGISTRATIONS) || [
+      { certificateId: 'CERT-PURSUIT-2026-101', studentName: 'Rohit Pawar', rollNo: '23CS101', department: 'Computer Science and Engineering', eventTitle: 'Pursuit 2026: National Tech Symposium & Hackathon' },
+      { certificateId: 'CERT-PARISH-2026-102', studentName: 'Rohit Pawar', rollNo: '23CS101', department: 'Computer Science and Engineering', eventTitle: 'Parishkriti 2026: National Management & Cultural Fest' }
+    ];
+
+    function setSample(id) {
+      document.getElementById('certInput').value = id;
+      checkCert();
+    }
+
+    function checkCert() {
+      const id = (document.getElementById('certInput').value || '').trim().toUpperCase();
+      const res = document.getElementById('resultBox');
+      res.classList.remove('hidden');
+
+      let localRegs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      let match = localRegs.find(r => r.certificateId && r.certificateId.toUpperCase() === id);
+
+      if (!match) {
+        match = defaultRecords.find(r => r.certificateId && r.certificateId.toUpperCase() === id);
+      }
+
+      if (match) {
+        res.className = 'rounded-xl border border-emerald-300 bg-emerald-50 p-5 space-y-2 text-xs';
+        res.innerHTML = `
+          <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm">
+            <i class="fa-solid fa-circle-check text-lg"></i> OFFICIAL VERIFIED ACADEMIC RECORD
+          </div>
+          <div class="text-[#143154] font-extrabold text-lg pt-1">${match.studentName || match.name}</div>
+          <div class="text-slate-700">Roll No: <span class="font-mono text-emerald-700 font-bold">${match.rollNo || match.roll}</span> &bull; ${match.department || match.dept}</div>
+          <div class="text-slate-700">Event: <strong class="text-[#143154]">${match.eventTitle || match.event}</strong></div>
+          <div class="text-[11px] text-slate-600 border-t border-emerald-200 pt-2 mt-2 flex justify-between">
+            <span>Verified by SSGMCE Academic Council</span>
+            <span class="font-mono font-bold">${match.certificateId || match.id}</span>
+          </div>
+        `;
+      } else {
+        res.className = 'rounded-xl border border-rose-300 bg-rose-50 p-5 space-y-1.5 text-xs';
+        res.innerHTML = `
+          <div class="flex items-center gap-2 text-rose-700 font-bold text-sm">
+            <i class="fa-solid fa-triangle-exclamation"></i> RECORD NOT FOUND
+          </div>
+          <p class="text-slate-700">No matching record found for Certificate ID "${id}". Please ensure the ID is typed correctly.</p>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>

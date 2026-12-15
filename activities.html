@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>Activities &amp; Photo Gallery | SSGMCE Shegaon</title>
+  <link rel="icon" href="/assets/ssgmce-original-logo.svg" type="image/svg+xml">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="ssgmce-theme.css">
+  <script src="seed-data.js"></script>
+  <script src="ssgmce-layout.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="ssgmce-shared-header"></div>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 flex-grow space-y-8 w-full">
+    <section class="ssgmce-card rounded-3xl p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-orange-50 text-[#ea580c] border border-orange-200">22 Student Clubs &amp; Campus Photo Gallery</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-[#143154] font-display mt-2">SSGMCE Activities &amp; Photo Gallery</h1>
+          <p class="text-xs text-slate-600 mt-1">Glimpses from ITSA DevSprint, Intel Unnati AI &amp; Deep Learning Lab, seminars, and student chapters.</p>
+        </div>
+        <a href="index.html#eventsCatalogSection" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1d4ed8] text-white shadow w-fit">Register for Upcoming Events &rarr;</a>
+      </div>
+
+      <div class="flex flex-wrap gap-2 text-xs">
+        <button onclick="setFilter('all')" id="f-all" class="px-3.5 py-1.5 rounded-lg font-bold bg-[#1d4ed8] text-white">All Photos (7)</button>
+        <button onclick="setFilter('ITSA & Tech Clubs')" id="f-itsa" class="px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700">🏆 ITSA &amp; Tech Clubs</button>
+        <button onclick="setFilter('AI & Deep Learning Lab')" id="f-ai" class="px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700">🤖 AI &amp; Deep Learning Lab</button>
+        <button onclick="setFilter('Workshops & Seminars')" id="f-ws" class="px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700">💻 Workshops &amp; Coding</button>
+        <button onclick="setFilter('Campus Life')" id="f-life" class="px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700">🎓 Campus Life</button>
+      </div>
+
+      <div id="galleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <section class="ssgmce-card rounded-3xl p-6 sm:p-8 space-y-4">
+      <h2 class="text-xl font-extrabold text-[#143154] font-display ssgmce-section-title">Official Student Clubs &amp; Chapters (22)</h2>
+      <div id="clubsList" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 text-xs"></div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="fixed inset-0 z-50 bg-slate-950/85 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl">
+      <div class="relative bg-slate-900">
+        <img id="lbImg" src="" alt="" class="w-full max-h-[65vh] object-contain mx-auto">
+        <button onclick="document.getElementById('lightbox').classList.add('hidden')" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-5 space-y-1">
+        <h3 id="lbTitle" class="text-lg font-extrabold text-[#143154]"></h3>
+        <p id="lbCap" class="text-xs text-slate-600"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ssgmce-shared-footer"></div>
+
+  <script>
+    let filter = 'all';
+    function setFilter(cat) { filter = cat; render(); }
+    function openLb(id) {
+      const p = (window.CEMS_SEED.ACTIVITY_PHOTOS || []).find(x => x.id === id); if (!p) return;
+      document.getElementById('lbImg').src = p.image;
+      document.getElementById('lbTitle').textContent = p.title;
+      document.getElementById('lbCap').textContent = p.venue + ' (' + p.date + ') — ' + p.caption;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+    function render() {
+      const photos = (window.CEMS_SEED.ACTIVITY_PHOTOS || []).filter(p => filter === 'all' || p.category === filter);
+      document.getElementById('galleryGrid').innerHTML = photos.map(p => `
+        <div onclick="openLb('${p.id}')" class="cursor-pointer bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 hover:border-[#1d4ed8] transition-all group">
+          <div class="relative h-56 bg-slate-200 overflow-hidden"><img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#143154]/90 text-amber-300">${p.category}</span></div>
+          <div class="p-4 space-y-1"><h3 class="text-sm font-extrabold text-[#143154]">${p.title}</h3><p class="text-[11px] text-[#ea580c] font-semibold">${p.venue} &bull; ${p.date}</p><p class="text-xs text-slate-600 line-clamp-2">${p.caption}</p></div>
+        </div>`).join('');
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      window.SSGMCE_LAYOUT.init('activities');
+      render();
+      document.getElementById('clubsList').innerHTML = (window.CEMS_SEED.ACTIVITIES_CLUBS || []).map(c =>
+        `<div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-bold text-[#143154] text-center">${c}</div>`
+      ).join('');
+    });
+  </script>
+</body>
+</html>

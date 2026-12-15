@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>Shri Sant Gajanan Maharaj College of Engineering, Shegaon | SSGMCE</title>
+  <meta name="description" content="Official Website & Campus Events Portal — Shri Sant Gajanan Maharaj College of Engineering (SSGMCE), Shegaon. Autonomous Institution, NAAC A+ Accredited, Affiliated to SGBAU.">
+  <link rel="icon" href="/assets/ssgmce-original-logo.svg" type="image/svg+xml">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe',
+              400: '#3b82f6', 500: '#2563eb', 600: '#1d4ed8',
+              700: '#1e40af', 800: '#143154', 900: '#0a1d34'
+            },
+            ssgmce: {
+              blue: '#1d4ed8',
+              navy: '#143154',
+              deep: '#0a1d34',
+              orange: '#d96b27',
+              accent: '#ea580c'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            display: ['Outfit', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <link rel="stylesheet" href="ssgmce-theme.css">
+  <script src="seed-data.js"></script>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- ========================================================= -->
+  <!-- 1. SSGMCE OFFICIAL TOP INSTITUTION HEADER SHELL           -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-50">
+    <div class="ssgmce-header-shell border-b border-white/15">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2">
+        <!-- 8 Utility Pills Row (4 Left, 4 Right on Desktop — exact ssgmce.ac.in layout) -->
+        <div class="hidden lg:flex items-center justify-between gap-2 pb-2 mb-2 border-b border-white/15 text-[11px]">
+          <div class="flex items-center gap-1.5">
+            <a href="https://www.ssgmce.ac.in/documents/admin-office/FRA_fees_structure_26-27.pdf" target="_blank" rel="noopener" class="ssgmce-quick-pill px-2.5 py-0.5 rounded-full font-medium">FRA Fee Structure</a>
+            <button onclick="openInfoModal('Best Practices & IQAC', 'SSGMCE follows outcome-based autonomous education, Intel Unnati AI labs, student mentorship, and transparent digital event tracking.')" class="ssgmce-quick-pill px-2.5 py-0.5 rounded-full font-medium">Best Practices</button>
+            <a href="https://blogssgmce.in/" target="_blank" rel="noopener" class="ssgmce-quick-pill px-2.5 py-0.5 rounded-full font-medium">SSGMCE Blog</a>
+            <button onclick="openInfoModal('Student & Staff Grievance Form', 'For academic or campus grievances, contact the SSGMCE Grievance Redressal Cell at principal@ssgmce.ac.in or +91-8669638081/82.')" class="ssgmce-quick-pill px-2.5 py-0.5 rounded-full font-medium">Grievance Form</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <a href="report.html" class="ssgmce-quick-pill px-2.5 py-0.5 rounded-full font-medium">Institute Brochure</a>
+            <button onclick="switchTab('calendar')" class="ssgmce-quick-pill px-2.5 py-0.5 rounded-full font-medium">Academic Calendar</button>
+            <a href="#upcoming-events-anchor" onclick="switchTab('events')" class="ssgmce-quick-pill px-2.5 py-0.5 rounded-full font-medium">Alumni Registration</a>
+            <a href="student-portal.html" class="ssgmce-quick-pill px-2.5 py-0.5 rounded-full font-medium">ERP Login</a>
+          </div>
+        </div>
+
+        <!-- Institution Title Banner -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="/assets/ssgmce-original-logo.svg" alt="SSGMCE Original Logo" class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl bg-white/95 p-1 shadow">
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold text-orange-200/95 tracking-wide">Shri Gajanan Shikshan Sanstha's</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="text-sm sm:text-lg font-extrabold font-display text-white tracking-tight leading-snug" id="collegeNameDisplay">
+                  Shri Sant Gajanan Maharaj College of Engineering, Shegaon
+                </h1>
+                <button onclick="openEditCollegeModal()" class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-orange-200" title="Edit College Info">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </button>
+              </div>
+              <div class="text-[11px] text-blue-100/90" id="collegeAffiliationDisplay">
+                An Autonomous Institution | NAAC "A+" Accredited | Estd. 1983
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="px-2 py-1 rounded-xl bg-white/95 border border-amber-300/60 flex items-center gap-1.5 shadow-sm" title='NAAC "A+" Accredited (CGPA 3.29)'>
+              <img src="/assets/naac-aplus.png" alt='NAAC "A+" Accredited' class="h-8 w-auto object-contain">
+            </div>
+            <!-- Campus Pulse Role Switcher -->
+            <div class="flex items-center bg-black/25 border border-white/20 rounded-lg p-0.5 text-[11px]">
+              <button onclick="setRole('student')" id="roleBtn-student" class="px-2 py-1 rounded font-semibold transition-all bg-[#ea580c] text-white shadow">Student</button>
+              <button onclick="setRole('organizer')" id="roleBtn-organizer" class="px-2 py-1 rounded font-semibold transition-all text-blue-100 hover:text-white">Organizer</button>
+              <button onclick="setRole('admin')" id="roleBtn-admin" class="px-2 py-1 rounded font-semibold transition-all text-blue-100 hover:text-white">Admin</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 2. STICKY WHITE NAVBAR WITH 11 SSGMCE MEGA-MENUS          -->
+    <!-- ========================================================= -->
+    <div class="ssgmce-navbar relative">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-2">
+        <!-- Left Logo -->
+        <a href="javascript:switchTab('events')" class="flex items-center gap-2 shrink-0">
+          <img src="/assets/ssgmce-original-logo.svg" alt="SSGMCE Official Logo" class="w-9 h-9 rounded-lg">
+          <span class="text-sm font-extrabold font-display text-[#143154] whitespace-nowrap">SSGMCE</span>
+        </a>
+
+        <!-- Desktop 11 Official Menu Items + Mega Menus -->
+        <nav class="hidden xl:flex items-center gap-0.5 text-[12px] font-semibold text-[#143154]">
+          <!-- 1. About -->
+          <div class="mega-trigger relative">
+            <a href="about.html" class="inline-block px-2 py-1.5 rounded-md hover:text-[#ea580c] hover:bg-slate-50 whitespace-nowrap">About</a>
+            <div class="mega-panel hidden absolute left-0 top-full w-[540px] bg-white border border-slate-200 shadow-2xl rounded-2xl p-5 z-50">
+              <div class="grid grid-cols-12 gap-4">
+                <div class="col-span-7 grid grid-cols-2 gap-1.5 text-xs">
+                  <a href="about.html" class="p-1.5 rounded hover:bg-blue-50 hover:text-[#1d4ed8]">SSGMCE At Glance</a>
+                  <a href="about.html#vision" class="p-1.5 rounded hover:bg-blue-50 hover:text-[#1d4ed8]">Vision &amp; Mission</a>
+                  <a href="about.html" class="p-1.5 rounded hover:bg-blue-50 hover:text-[#1d4ed8]">Our Inspiration</a>
+                  <a href="about.html" class="p-1.5 rounded hover:bg-blue-50 hover:text-[#1d4ed8]">Principal Speaks</a>
+                  <a href="about.html#departments" class="p-1.5 rounded hover:bg-blue-50 hover:text-[#1d4ed8]">Departments</a>
+                  <a href="about.html#contact" class="p-1.5 rounded hover:bg-blue-50 hover:text-[#1d4ed8]">Leadership &amp; HODs</a>
+                  <a href="about.html#vision" class="p-1.5 rounded hover:bg-blue-50 hover:text-[#1d4ed8]">Core Values &amp; Goals</a>
+                  <button onclick="scrollToFooter()" class="text-left p-1.5 rounded hover:bg-blue-50 hover:text-[#1d4ed8]">Contact Us</button>
+                </div>
+                <div class="col-span-5 bg-slate-50 rounded-xl p-4 flex flex-col justify-between border border-slate-200">
+                  <div><div class="font-extrabold text-[#143154] text-sm">About SSGMCE</div><p class="text-[11px] text-slate-600 mt-1">Established 1983 &bull; Autonomous &amp; NAAC "A+" Accredited.</p></div>
+                  <a href="about.html" class="mt-3 px-3 py-1.5 rounded-lg bg-[#d96b27] text-white text-xs font-bold w-fit">Learn More</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Academics -->
+          <div class="mega-trigger relative">
+            <a href="about.html#departments" class="inline-block px-2 py-1.5 rounded-md hover:text-[#ea580c] hover:bg-slate-50 whitespace-nowrap">Academics</a>
+            <div class="mega-panel hidden absolute left-0 top-full w-[600px] bg-white border border-slate-200 shadow-2xl rounded-2xl p-5 z-50">
+              <div class="grid grid-cols-12 gap-4 text-xs">
+                <div class="col-span-5 space-y-1">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Departments</div>
+                  <button onclick="filterEventsByDepartment('Applied Science and Humanities')" class="block w-full text-left py-1 hover:text-[#ea580c]">Applied Science and Humanities</button>
+                  <button onclick="filterEventsByDepartment('Computer Science and Engineering')" class="block w-full text-left py-1 hover:text-[#ea580c]">Computer Science and Engineering</button>
+                  <button onclick="filterEventsByDepartment('Electrical Engineering (Electronics & Power)')" class="block w-full text-left py-1 hover:text-[#ea580c]">Electrical Engineering (E&amp;P)</button>
+                  <button onclick="filterEventsByDepartment('Electronics and Telecommunication Engg.')" class="block w-full text-left py-1 hover:text-[#ea580c]">Electronics &amp; Telecomm. Engg.</button>
+                  <button onclick="filterEventsByDepartment('Information Technology')" class="block w-full text-left py-1 hover:text-[#ea580c]">Information Technology</button>
+                  <button onclick="filterEventsByDepartment('Mechanical Engineering')" class="block w-full text-left py-1 hover:text-[#ea580c]">Mechanical Engineering</button>
+                  <button onclick="filterEventsByDepartment('Master of Business Administration (MBA)')" class="block w-full text-left py-1 hover:text-[#ea580c]">MBA Department</button>
+                </div>
+                <div class="col-span-3 space-y-1">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Academic Links</div>
+                  <button onclick="switchTab('calendar')" class="block w-full text-left py-1 hover:text-[#ea580c]">Academic Planner</button>
+                  <button onclick="switchTab('notices')" class="block w-full text-left py-1 hover:text-[#ea580c]">Notice for Students</button>
+                  <a href="report.html" class="block py-1 hover:text-[#ea580c]">Annual Reports</a>
+                </div>
+                <div class="col-span-4 bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col justify-between">
+                  <div><div class="font-extrabold text-[#143154] text-sm">Academic Excellence</div><p class="text-[11px] text-slate-600 mt-1">Explore our 7 departments &amp; programs.</p></div>
+                  <a href="about.html#departments" class="mt-3 px-3 py-1.5 rounded-lg bg-[#d96b27] text-white text-xs font-bold w-fit">Learn More</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Admissions -->
+          <div class="mega-trigger relative">
+            <a href="admissions.html" class="inline-block px-2 py-1.5 rounded-md hover:text-[#ea580c] hover:bg-slate-50 whitespace-nowrap">Admissions</a>
+            <div class="mega-panel hidden absolute left-0 top-full w-[440px] bg-white border border-slate-200 shadow-2xl rounded-2xl p-5 z-50">
+              <div class="grid grid-cols-12 gap-4 text-xs">
+                <div class="col-span-7 space-y-1.5">
+                  <a href="report.html" class="block hover:text-[#ea580c]">Institute Brochure</a>
+                  <a href="admissions.html" class="block hover:text-[#ea580c]">Under-Graduate Program (B.Tech)</a>
+                  <a href="admissions.html" class="block hover:text-[#ea580c]">Post-Graduate Program (M.Tech)</a>
+                  <a href="admissions.html" class="block hover:text-[#ea580c]">Direct Second Year (DSE)</a>
+                  <a href="admissions.html" class="block hover:text-[#ea580c]">MBA Program</a>
+                  <a href="admissions.html#fees" class="block hover:text-[#ea580c]">Ph.D. &amp; Fee Structure</a>
+                </div>
+                <div class="col-span-5 bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col justify-between">
+                  <div><div class="font-extrabold text-[#143154] text-sm">Join SSGMCE</div><p class="text-[11px] text-slate-600 mt-1">2026-27 Seat Matrix &amp; CAP Codes.</p></div>
+                  <a href="admissions.html" class="mt-3 px-3 py-1.5 rounded-lg bg-[#d96b27] text-white text-xs font-bold w-fit">Learn More</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="research.html" class="inline-block px-2 py-1.5 rounded-md hover:text-[#ea580c] hover:bg-slate-50 whitespace-nowrap">Research &amp; Innovation</a>
+          <a href="facilities.html" class="inline-block px-2 py-1.5 rounded-md hover:text-[#ea580c] hover:bg-slate-50 whitespace-nowrap">Facilities</a>
+          <a href="placements.html" class="inline-block px-2 py-1.5 rounded-md hover:text-[#ea580c] hover:bg-slate-50 whitespace-nowrap">Placements</a>
+          <button onclick="switchTab('analytics')" class="px-2 py-1.5 rounded-md hover:text-[#ea580c] hover:bg-slate-50 whitespace-nowrap">IQAC</button>
+          <button onclick="scrollToSection('accreditation-strip')" class="px-2 py-1.5 rounded-md hover:text-[#ea580c] hover:bg-slate-50 whitespace-nowrap">NIRF Ranking</button>
+          <button onclick="openInfoModal('UGC Mandatory Disclosure', 'SSGMCE Shegaon is an Autonomous Institution affiliated to Sant Gadge Baba Amravati University (SGBAU), AICTE Approved, NBA & NAAC A+ Accredited.')" class="px-2 py-1.5 rounded-md hover:text-[#ea580c] hover:bg-slate-50 whitespace-nowrap">UGC Disclosure</button>
+          <a href="report.html" class="px-2 py-1.5 rounded-md hover:text-[#ea580c] hover:bg-slate-50 whitespace-nowrap">Documents</a>
+
+          <!-- 11. Activities -->
+          <div class="mega-trigger relative">
+            <a href="activities.html" id="navTab-activities" class="nav-tab inline-block px-2.5 py-1.5 rounded-md text-[#ea580c] bg-orange-50 hover:bg-orange-100 font-bold whitespace-nowrap">
+              Activities
+            </a>
+            <div class="mega-panel hidden absolute right-0 top-full w-[580px] bg-white border border-slate-200 shadow-2xl rounded-2xl p-5 z-50">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-3">
+                <span class="text-xs font-extrabold text-[#143154]">Student Clubs, Chapters &amp; Campus Activities (22)</span>
+                <a href="activities.html" class="text-[11px] font-bold text-[#ea580c] hover:underline">Open Activities Page &rarr;</a>
+              </div>
+              <div id="activitiesMegaGrid" class="grid grid-cols-4 gap-1.5 text-xs"></div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Mobile Menu Toggle (Portal buttons live cleanly in the Campus Pulse bar below so all 11 official navbar items fit at 1280px) -->
+        <div class="flex items-center gap-1.5 shrink-0 xl:hidden">
+          <button onclick="switchTab('events')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-[#1d4ed8] bg-blue-50 border border-blue-200 whitespace-nowrap">
+            <i class="fa-solid fa-house mr-1"></i>Home
+          </button>
+          <button onclick="switchTab('activities')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-[#ea580c] bg-orange-50 border border-orange-200 whitespace-nowrap">
+            <i class="fa-solid fa-images mr-1"></i>Activities
+          </button>
+          <button onclick="toggleMobileMenu()" class="p-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">
+            <i class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hidden anchor tabs for programmatic switchTab compatibility -->
+      <div class="hidden">
+        <button id="navTab-academics"></button>
+        <button id="navTab-calendar"></button>
+        <button id="navTab-notices"><span id="unreadNoticesBadge">4</span></button>
+        <button id="navTab-analytics"></button>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobileMenu" class="hidden xl:hidden px-4 pb-3 pt-2 border-t border-slate-200 bg-white grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
+        <button onclick="switchTab('events')" class="text-left px-3 py-2 rounded font-semibold text-slate-700 hover:bg-blue-50"><i class="fa-solid fa-house w-5 text-[#1d4ed8]"></i> Home</button>
+        <button onclick="switchTab('academics')" class="text-left px-3 py-2 rounded font-semibold text-slate-700 hover:bg-blue-50"><i class="fa-solid fa-building-columns w-5 text-[#1d4ed8]"></i> About &amp; Academics</button>
+        <button onclick="switchTab('activities')" class="text-left px-3 py-2 rounded font-bold text-[#ea580c] bg-orange-50"><i class="fa-solid fa-images w-5"></i> Activities Gallery</button>
+        <button onclick="switchTab('calendar')" class="text-left px-3 py-2 rounded font-semibold text-slate-700 hover:bg-blue-50"><i class="fa-regular fa-calendar-days w-5 text-[#1d4ed8]"></i> Schedule</button>
+        <button onclick="switchTab('notices')" class="text-left px-3 py-2 rounded font-semibold text-slate-700 hover:bg-blue-50"><i class="fa-solid fa-bullhorn w-5 text-[#ea580c]"></i> Latest News</button>
+        <button onclick="switchTab('student')" class="text-left px-3 py-2 rounded font-semibold text-slate-700 hover:bg-blue-50"><i class="fa-solid fa-ticket w-5 text-[#1d4ed8]"></i> My Passes</button>
+        <button onclick="switchTab('organizer')" class="text-left px-3 py-2 rounded font-semibold text-slate-700 hover:bg-blue-50"><i class="fa-solid fa-sliders w-5 text-[#1d4ed8]"></i> Organizer Hub</button>
+        <button onclick="switchTab('scanner')" class="text-left px-3 py-2 rounded font-semibold text-slate-700 hover:bg-blue-50"><i class="fa-solid fa-qrcode w-5 text-emerald-600"></i> Live Scanner</button>
+        <button onclick="switchTab('analytics')" class="text-left px-3 py-2 rounded font-semibold text-slate-700 hover:bg-blue-50"><i class="fa-solid fa-chart-pie w-5 text-[#1d4ed8]"></i> Analytics</button>
+        <button onclick="openVivaModal()" class="text-left px-3 py-2 rounded font-semibold text-slate-700 hover:bg-blue-50"><i class="fa-solid fa-book-bookmark w-5 text-[#143154]"></i> Viva Report</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Campus Pulse Role & Quick Portal Strip -->
+  <div id="roleNotificationBanner" class="bg-blue-50/95 border-b border-blue-200 py-1.5 px-3 sm:px-6 text-[11px] text-[#143154]">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="truncate">
+        <span id="currentRoleTitle" class="font-bold text-[#1d4ed8]">Student Mode</span> &mdash;
+        <span id="currentRoleDesc">SSGMCE Official Portal: Explore academics, campus activities gallery, upcoming events, digital QR passes, and verified certificates.</span>
+        <span class="hidden lg:inline text-slate-400 mx-1.5">|</span>
+        <span id="liveClock" class="hidden lg:inline font-mono text-slate-600">22:00:00</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <button onclick="switchTab('events')" id="navTab-events" class="nav-tab px-2.5 py-1 rounded-md font-bold text-[#1d4ed8] bg-white border border-blue-200 hover:bg-blue-100">Home</button>
+        <button onclick="switchTab('student')" id="navTab-student" class="nav-tab px-2.5 py-1 rounded-md font-semibold text-slate-700 bg-white border border-slate-200 hover:text-[#1d4ed8]">My Passes</button>
+        <button onclick="switchTab('organizer')" id="navTab-organizer" class="nav-tab px-2.5 py-1 rounded-md font-semibold text-slate-700 bg-white border border-slate-200 hover:text-[#1d4ed8]">Organizer</button>
+        <button onclick="switchTab('scanner')" id="navTab-scanner" class="nav-tab px-2.5 py-1 rounded-md font-semibold text-emerald-700 bg-white border border-emerald-200 hover:bg-emerald-50">Gate Scanner</button>
+        <button onclick="openVerifyModal()" class="px-2.5 py-1 rounded-md font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300"><i class="fa-solid fa-award text-[#ea580c] mr-1"></i>Verify Cert</button>
+        <button onclick="openVivaModal()" class="px-2.5 py-1 rounded-md font-bold bg-[#143154] hover:bg-[#1d4ed8] text-white"><i class="fa-solid fa-book-bookmark mr-1"></i>Viva Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: OFFICIAL SSGMCE HOME + ACTIVITIES + EVENT PORTAL  -->
+  <!-- ========================================================= -->
+  <div id="view-events" class="tab-view">
+
+    <!-- 1. HERO SECTION (Exact ssgmce.ac.in centered motto over campus backdrop) -->
+    <section class="ssgmce-hero relative w-full min-h-[340px] sm:min-h-[430px] flex items-center justify-center overflow-hidden">
+      <img src="/assets/activities/seminar-hall-gathering.jpg" alt="SSGMCE Campus" class="absolute inset-0 w-full h-full object-cover opacity-45 scale-105">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-[#0a1d34]/75 z-10"></div>
+      <div class="relative z-20 text-center px-4 max-w-4xl mx-auto space-y-3 -translate-y-2">
+        <h2 class="text-3xl sm:text-5xl md:text-6xl font-black text-white font-display drop-shadow-lg tracking-tight">
+          सर्वे भवन्तु सुखिनः
+        </h2>
+        <p class="text-sm sm:text-lg md:text-xl text-amber-200 font-semibold drop-shadow">
+          Bestowed by the blessings of Shri Sant Gajanan Maharaj
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. NOTIFICATION TICKER BAR (Exact ssgmce.ac.in dark-blue marquee) -->
+    <section class="ssgmce-ticker-bar border-y border-white/10 py-2.5 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center gap-3 text-xs">
+        <span class="shrink-0 font-extrabold uppercase tracking-wider text-amber-300">Notification :</span>
+        <div class="overflow-hidden flex-1">
+          <div id="notificationMarquee" class="marquee-track gap-10 text-slate-100 font-medium cursor-pointer" onclick="switchTab('notices')">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+        <span id="liveTickerText" class="hidden"></span>
+      </div>
+    </section>
+
+    <!-- MAIN HOME CONTAINER -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-10 space-y-12">
+
+      <!-- 3. ACCREDITATION & RANKING STRIP (6 White Cards) -->
+      <section id="accreditation-strip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="ssgmce-card rounded-xl p-4 text-center"><div class="text-base font-black text-[#143154] font-display">AICTE</div><div class="text-[11px] font-semibold text-[#ea580c]">Approved</div></div>
+        <div class="ssgmce-card rounded-xl p-4 text-center border-b-2 border-b-[#ea580c]"><div class="text-base font-black text-[#1d4ed8] font-display">NAAC A+</div><div class="text-[11px] font-semibold text-slate-600">Accredited</div></div>
+        <div class="ssgmce-card rounded-xl p-4 text-center"><div class="text-base font-black text-[#143154] font-display">NBA</div><div class="text-[11px] font-semibold text-emerald-700">Accredited</div></div>
+        <div class="ssgmce-card rounded-xl p-4 text-center"><div class="text-base font-black text-[#143154] font-display">ISO 9001:2015</div><div class="text-[11px] font-semibold text-slate-600">Certified</div></div>
+        <div class="ssgmce-card rounded-xl p-4 text-center"><div class="text-base font-black text-[#1d4ed8] font-display">NIRF</div><div class="text-[11px] font-semibold text-slate-600">Ranked</div></div>
+        <div class="ssgmce-card rounded-xl p-4 text-center"><div class="text-base font-black text-[#ea580c] font-display">AAA</div><div class="text-[11px] font-semibold text-slate-600">Careers360</div></div>
+      </section>
+
+      <!-- 4. WHAT WE OFFER (3 Cards: Academic Excellence, Student Life, Placements) -->
+      <section class="space-y-5">
+        <div class="text-center space-y-1">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#ea580c]">What We Offer</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#143154] font-display">Core Strengths of SSGMCE</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="ssgmce-card rounded-2xl p-6 space-y-3 border-t-4 border-t-[#1d4ed8]">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#1d4ed8]">Academics</span>
+            <h3 class="text-xl font-extrabold text-[#143154] font-display">Academic Excellence</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">B.Tech, M.Tech, MBA and Ph.D. programs across 7 departments affiliated to SGBAU with autonomous curriculum depth.</p>
+            <button onclick="switchTab('academics')" class="text-xs font-extrabold uppercase text-[#1d4ed8] hover:text-[#ea580c]">Explore Programs &rarr;</button>
+          </div>
+          <div class="ssgmce-card rounded-2xl p-6 space-y-3 border-t-4 border-t-[#ea580c]">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#ea580c]">Campus</span>
+            <h3 class="text-xl font-extrabold text-[#143154] font-display">Student Life</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">IEEE, ISTE, ACM, ITSA chapters, GDG club, Drone Club, E-Cell, NSS, NCC and cultural festivals like Pursuit and Parishkriti.</p>
+            <button onclick="switchTab('activities')" class="text-xs font-extrabold uppercase text-[#1d4ed8] hover:text-[#ea580c]">View Gallery &rarr;</button>
+          </div>
+          <div class="ssgmce-card rounded-2xl p-6 space-y-3 border-t-4 border-t-emerald-600">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Outcomes</span>
+            <h3 class="text-xl font-extrabold text-[#143154] font-display">Placements</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">TCS Top Priority College with 35+ recruiters visiting campus across software, consulting, and core engineering sectors.</p>
+            <button onclick="scrollToSection('recruiters-section')" class="text-xs font-extrabold uppercase text-[#1d4ed8] hover:text-[#ea580c]">Placement Stats &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. WELCOME TO SSGMCE (2-Column: Campus/Activities Slider + Overview) -->
+      <section class="ssgmce-card rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Slider -->
+        <div class="lg:col-span-6 relative rounded-2xl overflow-hidden bg-slate-900 aspect-[4/3] shadow-lg">
+          <img id="welcomeSliderImg" src="/assets/activities/itsadevsprint-ceremony.jpg" alt="SSGMCE Campus Activity" class="w-full h-full object-cover transition-all duration-500">
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-4 flex items-center justify-between text-white">
+            <span id="welcomeSliderCaption" class="text-xs font-bold">ITSA Presents DevSprint &mdash; SSGMCE Shegaon</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="moveWelcomeSlider(-1)" class="w-8 h-8 rounded-full bg-white/20 hover:bg-[#ea580c] flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-left"></i></button>
+              <button onclick="moveWelcomeSlider(1)" class="w-8 h-8 rounded-full bg-white/20 hover:bg-[#ea580c] flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Overview -->
+        <div class="lg:col-span-6 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#ea580c]">Welcome to SSGMCE</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#143154] font-display leading-snug">
+            A purposeful engineering campus with a proven academic legacy.
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Established in 1983 by Shri Gajanan Shikshan Sanstha, SSGMCE Shegaon is affiliated to Sant Gadge Baba Amravati University (SGBAU), recognized by AICTE New Delhi, and approved by DTE Maharashtra.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <div class="font-extrabold text-[#143154]"><i class="fa-solid fa-landmark text-[#1d4ed8] mr-1"></i> Brief History</div>
+              <p class="text-slate-600 mt-1">Four+ decades of academic excellence rooted in Shegaon, Buldhana.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <div class="font-extrabold text-[#143154]"><i class="fa-solid fa-chart-line text-[#ea580c] mr-1"></i> Accredited Growth</div>
+              <p class="text-slate-600 mt-1">Autonomous status, NAAC "A+", NBA accredited &amp; ISO 9001:2015 certified.</p>
+            </div>
+          </div>
+          <button onclick="switchTab('academics')" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#143154] hover:bg-[#1d4ed8] text-white shadow">
+            Read More About Us &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. WHY TO CHOOSE US (Best Labs, Best Teachers, Best Library) -->
+      <section id="why-choose-us" class="space-y-5">
+        <div class="text-center space-y-1">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#ea580c]">Why to Choose Us</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#143154] font-display">Built for practical learning and academic confidence.</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="ssgmce-card rounded-2xl p-6 space-y-2.5">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-[#1d4ed8] flex items-center justify-center text-lg"><i class="fa-solid fa-computer"></i></div>
+            <h3 class="text-lg font-extrabold text-[#143154] font-display">Best Labs</h3>
+            <p class="text-xs text-slate-600">Modern Central Computing Facility, Intel Unnati AI &amp; Deep Learning Lab, BioMID Research Lab, and departmental workshops.</p>
+            <button onclick="switchTab('activities')" class="text-xs font-bold text-[#1d4ed8] hover:text-[#ea580c]">Explore &rarr;</button>
+          </div>
+          <div class="ssgmce-card rounded-2xl p-6 space-y-2.5">
+            <div class="w-11 h-11 rounded-xl bg-orange-50 text-[#ea580c] flex items-center justify-center text-lg"><i class="fa-solid fa-chalkboard-user"></i></div>
+            <h3 class="text-lg font-extrabold text-[#143154] font-display">Best Teachers</h3>
+            <p class="text-xs text-slate-600">150+ experienced faculty members, Ph.D. supervisors, and dedicated mentors guiding UG, PG, and doctoral scholars.</p>
+            <button onclick="scrollToSection('leadership-desk')" class="text-xs font-bold text-[#1d4ed8] hover:text-[#ea580c]">Explore &rarr;</button>
+          </div>
+          <div class="ssgmce-card rounded-2xl p-6 space-y-2.5">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg"><i class="fa-solid fa-book-open"></i></div>
+            <h3 class="text-lg font-extrabold text-[#143154] font-display">Best Library</h3>
+            <p class="text-xs text-slate-600">Rich Central Library with thousands of technical volumes, IEEE/Springer digital journals, and spacious reading halls.</p>
+            <button onclick="switchTab('academics')" class="text-xs font-bold text-[#1d4ed8] hover:text-[#ea580c]">Explore &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. SSGMCE IN NUMBERS -->
+      <section class="rounded-3xl bg-gradient-to-r from-[#0a1d34] via-[#143154] to-[#1d4ed8] text-white p-8 sm:p-10 shadow-xl text-center space-y-6">
+        <div class="space-y-1">
+          <h2 class="text-2xl sm:text-3xl font-extrabold font-display">SSGMCE in Numbers</h2>
+          <p class="text-xs sm:text-sm text-blue-200">43 years of academic excellence and holistic development</p>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-5"><div class="text-3xl sm:text-4xl font-black text-amber-300 font-display">7</div><div class="text-xs text-blue-100 mt-1 font-semibold">Departments</div></div>
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-5"><div class="text-3xl sm:text-4xl font-black text-white font-display">3000+</div><div class="text-xs text-blue-100 mt-1 font-semibold">Students</div></div>
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-5"><div class="text-3xl sm:text-4xl font-black text-emerald-300 font-display">150+</div><div class="text-xs text-blue-100 mt-1 font-semibold">Faculty Members</div></div>
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-5"><div class="text-3xl sm:text-4xl font-black text-orange-300 font-display">12000+</div><div class="text-xs text-blue-100 mt-1 font-semibold">Alumni Network</div></div>
+        </div>
+      </section>
+
+      <!-- 8. LEADERSHIP DESK / FACULTY MEMBERS -->
+      <section id="leadership-desk" class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#ea580c]">Leadership Desk</span>
+            <h2 class="text-2xl font-extrabold text-[#143154] font-display ssgmce-section-title">Faculty Members &amp; Heads of Departments</h2>
+          </div>
+          <button onclick="switchTab('academics')" class="px-4 py-2 rounded-full border border-[#143154] text-xs font-bold text-[#143154] hover:bg-[#143154] hover:text-white transition-colors w-fit">
+            Explore Faculty Directory &rarr;
+          </button>
+        </div>
+        <div id="leadershipGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- 9. LATEST NEWS & UPCOMING EVENTS (2-Column Split — exact ssgmce.ac.in layout) -->
+      <section id="upcoming-events-anchor" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 ssgmce-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl font-extrabold text-[#143154] font-display ssgmce-section-title">Latest News</h2>
+            <button onclick="switchTab('notices')" class="text-xs font-bold text-[#1d4ed8] hover:text-[#ea580c]">View All &rarr;</button>
+          </div>
+          <div id="homeLatestNewsList" class="space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-5 ssgmce-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl font-extrabold text-[#143154] font-display ssgmce-section-title">Upcoming Events</h2>
+            <button onclick="switchTab('calendar')" class="text-xs font-bold text-[#1d4ed8] hover:text-[#ea580c]">Calendar &rarr;</button>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 space-y-2">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-[#143154] text-white text-center flex flex-col justify-center shrink-0">
+                <span class="text-[9px] font-bold uppercase text-amber-300">JAN</span>
+                <span class="text-base font-black leading-none">09</span>
+              </div>
+              <div>
+                <h4 class="text-sm font-extrabold text-[#143154]">Alumni Meet 2027</h4>
+                <p class="text-[11px] text-slate-600"><i class="fa-regular fa-clock text-[#ea580c] mr-1"></i>08:00 am &bull; SSGMCE Campus</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-700">Join us back at the campus to reconnect, relive memories, and strengthen our alumni bond.</p>
+            <button onclick="openRegistrationModal('evt-8')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#1d4ed8] hover:bg-[#1e40af] text-white">Register Now</button>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-[#ea580c] text-white text-center flex flex-col justify-center shrink-0">
+                <span class="text-[9px] font-bold uppercase">MAR</span>
+                <span class="text-base font-black leading-none">20</span>
+              </div>
+              <div>
+                <h4 class="text-sm font-extrabold text-[#143154]">Pursuit 2026 &amp; ITSA DevSprint</h4>
+                <p class="text-[11px] text-slate-600"><i class="fa-regular fa-clock text-[#1d4ed8] mr-1"></i>09:30 am &bull; Main Auditorium</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-700">National Tech Symposium, Coding Sprint &amp; Hackathon.</p>
+            <button onclick="openRegistrationModal('evt-1')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#ea580c] hover:bg-[#c2410c] text-white">Register / View Pass</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. STUDENT'S CORNER (ACCORDION) & PRESTIGIOUS ALUMNI (2-Column Split) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Student's Corner -->
+        <div class="lg:col-span-6 ssgmce-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#ea580c]">Campus Life</span>
+              <h2 class="text-xl font-extrabold text-[#143154] font-display">Student's Corner</h2>
+            </div>
+            <button onclick="switchTab('activities')" class="text-xs font-bold text-[#1d4ed8] hover:text-[#ea580c]">All Activities &rarr;</button>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="border border-slate-200 rounded-xl overflow-hidden">
+              <button onclick="toggleCorner('co')" class="w-full px-4 py-3 bg-blue-50 text-left font-extrabold text-[#143154] flex items-center justify-between">
+                <span>Co-Curricular Activities (ITSA DevSprint, Pursuit, AI Lab)</span>
+                <i class="fa-solid fa-chevron-down text-[#1d4ed8]"></i>
+              </button>
+              <div id="corner-co" class="p-4 bg-white space-y-2">
+                <img src="/assets/activities/itsadevsprint-ceremony.jpg" alt="ITSA DevSprint" onclick="openPhotoLightbox('act-1')" class="cursor-pointer w-full h-44 object-cover rounded-xl">
+                <p class="text-slate-600">ITSA DevSprint, Intel Unnati AI &amp; Deep Learning workshops, IEEE/ISTE/ACM coding competitions, and technical symposiums.</p>
+              </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl overflow-hidden">
+              <button onclick="toggleCorner('extra')" class="w-full px-4 py-3 bg-slate-50 text-left font-extrabold text-[#143154] flex items-center justify-between">
+                <span>Extra-Curricular Activities (Parishkriti, Cultural Council)</span>
+                <i class="fa-solid fa-chevron-down text-slate-400"></i>
+              </button>
+              <div id="corner-extra" class="hidden p-4 bg-white space-y-2">
+                <img src="/assets/activities/seminar-hall-gathering.jpg" alt="Campus Gathering" onclick="openPhotoLightbox('act-2')" class="cursor-pointer w-full h-44 object-cover rounded-xl">
+                <p class="text-slate-600">Annual Youth &amp; Management Fest Parishkriti, dramatics, music, and student leadership clubs.</p>
+              </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl overflow-hidden">
+              <button onclick="toggleCorner('vol')" class="w-full px-4 py-3 bg-slate-50 text-left font-extrabold text-[#143154] flex items-center justify-between">
+                <span>Volunteer Work (NSS, Unnat Bharat Abhiyan)</span>
+                <i class="fa-solid fa-chevron-down text-slate-400"></i>
+              </button>
+              <div id="corner-vol" class="hidden p-4 bg-white space-y-2">
+                <img src="/assets/activities/student-cohort-team.jpg" alt="Student Volunteers" onclick="openPhotoLightbox('act-3')" class="cursor-pointer w-full h-44 object-cover rounded-xl">
+                <p class="text-slate-600">Community outreach, social responsibility drives, and campus volunteer teams.</p>
+              </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl overflow-hidden">
+              <button onclick="toggleCorner('sports')" class="w-full px-4 py-3 bg-slate-50 text-left font-extrabold text-[#143154] flex items-center justify-between">
+                <span>Sports Club (Khelo India &amp; Inter-Dept Meets)</span>
+                <i class="fa-solid fa-chevron-down text-slate-400"></i>
+              </button>
+              <div id="corner-sports" class="hidden p-4 bg-white space-y-2">
+                <p class="text-slate-600">Gold Medal at Khelo India Games alongside inter-departmental cricket, athletics, and indoor sports championships.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Prestigious Alumni -->
+        <div class="lg:col-span-6 ssgmce-card rounded-2xl p-6 space-y-4 overflow-hidden">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#ea580c]">Notable Alumni</span>
+              <h2 class="text-xl font-extrabold text-[#143154] font-display">Prestigious Alumni</h2>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-[#1d4ed8]">12+ Featured</span>
+          </div>
+
+          <div class="overflow-hidden">
+            <div id="alumniMarqueeTrack" class="alumni-marquee gap-4 py-2"></div>
+          </div>
+          <p class="text-xs text-slate-500">12,000+ SSGMCE alumni leading across top engineering firms, research labs, and public administration worldwide.</p>
+        </div>
+      </section>
+
+      <!-- 11. SSGMCE ACTIVITIES PHOTO GALLERY (ALL 7 UPLOADED PHOTOS ON HOME + DEDICATED TAB) -->
+      <section id="home-activities-section" class="ssgmce-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#ea580c]">Campus Activities &amp; Student Chapters</span>
+            <h2 class="text-2xl font-extrabold text-[#143154] font-display ssgmce-section-title">Activities Photo Gallery</h2>
+          </div>
+          <button onclick="switchTab('activities')" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#143154] hover:bg-[#1d4ed8] text-white shadow-sm w-fit">
+            Open Full Activities Gallery &rarr;
+          </button>
+        </div>
+        <div id="homeActivitiesPreview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </section>
+
+      <!-- 12. CAMPUS PULSE EVENT PORTAL: SEARCH, FILTER & REGISTRATION -->
+      <section class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#ea580c]">Campus Pulse &bull; Online Registration &amp; QR Passes</span>
+            <h2 class="text-2xl font-extrabold text-[#143154] font-display ssgmce-section-title">Upcoming Campus Events &amp; Online Registration</h2>
+            <p class="text-xs text-slate-500 mt-2" id="eventsCountSubtitle">Showing 8 events available for registration</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="switchTab('student')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-50 text-[#1d4ed8] border border-blue-200 hover:bg-blue-100"><i class="fa-solid fa-ticket mr-1"></i> My Passes</button>
+            <button onclick="switchTab('scanner')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100"><i class="fa-solid fa-qrcode mr-1"></i> Gate Scanner</button>
+            <button onclick="openCreateEventModal()" class="organizer-only hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-[#ea580c] text-white shadow"><i class="fa-solid fa-plus mr-1"></i> Add New Event</button>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="ssgmce-card rounded-xl p-4"><div class="text-2xl font-black text-[#143154] font-display" id="statHeroEvents">8</div><div class="text-xs text-slate-500">Scheduled Events</div></div>
+          <div class="ssgmce-card rounded-xl p-4"><div class="text-2xl font-black text-[#1d4ed8] font-display" id="statHeroRegistrations">1802</div><div class="text-xs text-slate-500">Total Registrations</div></div>
+          <div class="ssgmce-card rounded-xl p-4"><div class="text-2xl font-black text-emerald-600 font-display" id="statHeroAttendance">66.7%</div><div class="text-xs text-slate-500">Attendance Verified</div></div>
+          <div class="ssgmce-card rounded-xl p-4"><div class="text-2xl font-black text-[#ea580c] font-display" id="statHeroDepartments">7</div><div class="text-xs text-slate-500">Academic Departments</div></div>
+        </div>
+
+        <div id="eventsCatalogSection" class="ssgmce-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="relative w-full md:w-80">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+              <input type="text" id="eventSearchInput" oninput="renderEventsList()" placeholder="Search event title, venue, or coordinator..."
+                     class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-2 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#1d4ed8]">
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-1 md:pb-0 text-xs">
+              <button onclick="filterCategory('all')" id="catBtn-all" class="cat-filter-btn px-3.5 py-1.5 rounded-lg font-bold bg-[#1d4ed8] text-white whitespace-nowrap shadow-sm">All Events</button>
+              <button onclick="filterCategory('Technical')" id="catBtn-Technical" class="cat-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50 whitespace-nowrap">💻 Technical</button>
+              <button onclick="filterCategory('Cultural')" id="catBtn-Cultural" class="cat-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50 whitespace-nowrap">🎭 Cultural &amp; MBA</button>
+              <button onclick="filterCategory('Sports')" id="catBtn-Sports" class="cat-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50 whitespace-nowrap">🏆 Sports</button>
+              <button onclick="filterCategory('Workshop')" id="catBtn-Workshop" class="cat-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50 whitespace-nowrap">🛠️ Workshops</button>
+              <button onclick="filterCategory('Seminar')" id="catBtn-Seminar" class="cat-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50 whitespace-nowrap">🎤 Seminars</button>
+            </div>
+            <div class="w-full md:w-auto">
+              <select id="departmentFilterSelect" onchange="renderEventsList()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 font-medium">
+                <option value="all">All SSGMCE Departments</option>
+                <option value="Computer Science and Engineering">Computer Science &amp; Engineering</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Electronics and Telecommunication Engg.">Electronics &amp; Telecomm (EXTC)</option>
+                <option value="Electrical Engineering (Electronics & Power)">Electrical Engg (E&amp;P)</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Master of Business Administration (MBA)">MBA Department</option>
+                <option value="Applied Science and Humanities">Applied Science &amp; Humanities</option>
+                <option value="Campus Wide">Campus Wide</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="eventsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- 13. OUR ESTEEMED RECRUITERS & OFFICIAL PLACEMENT STATS -->
+      <section id="recruiters-section" class="ssgmce-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="text-center space-y-1">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#ea580c]">Our Esteemed Recruiters &amp; T&amp;P Cell</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#143154] font-display">
+            Trusted by leading recruiters across technology, consulting and core sectors
+          </h2>
+          <p class="text-xs text-slate-600">TCS Top Priority College (2025) &bull; 50+ Recruiting Companies &bull; TPO: Prof. Adesh B. Solanke (placements@ssgmce.ac.in | +91-9422-926420)</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3"><div class="text-xl font-black text-[#1d4ed8] font-display">85%+</div><div class="text-[11px] font-semibold text-slate-600">Placement Rate</div></div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3"><div class="text-xl font-black text-emerald-700 font-display">200+</div><div class="text-[11px] font-semibold text-slate-600">Placed Annually</div></div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3"><div class="text-xl font-black text-[#ea580c] font-display">&#8377;3.4 LPA</div><div class="text-[11px] font-semibold text-slate-600">Average CTC</div></div>
+          <div class="bg-slate-100 border border-slate-200 rounded-xl p-3"><div class="text-xl font-black text-[#143154] font-display">&#8377;15 LPA</div><div class="text-[11px] font-semibold text-slate-600">Highest Package</div></div>
+        </div>
+
+        <div id="deptPlacementsStrip" class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center text-xs"></div>
+        <div id="recruitersStrip" class="flex flex-wrap items-center justify-center gap-3 pt-1"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1B: ABOUT & ACADEMICS (ALL OFFICIAL DATA)            -->
+  <!-- ========================================================= -->
+  <div id="view-academics" class="tab-view hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 space-y-8 w-full">
+    <div class="ssgmce-card rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#1d4ed8] border border-blue-200">Established August 13, 1983 &bull; Autonomous Institution (AY 2026-27)</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#143154] font-display">About Shri Sant Gajanan Maharaj College of Engineering, Shegaon</h2>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Run by <strong>Shri Gajanan Shikshan Sanstha, Shegaon</strong>, SSGMCE is an Autonomous Engineering &amp; Management institution affiliated to <strong>Sant Gadge Baba Amravati University (SGBAU)</strong>, recognized by <strong>AICTE, New Delhi</strong>, and approved by <strong>DTE, Maharashtra State</strong>. Accredited with <strong>NAAC "A+" (CGPA 3.29, Dec 20, 2024)</strong>, NBA-accredited UG programs, ISO 9001:2015 certified, and IIC 4-Star Rated.
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs pt-1">
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3"><div class="text-lg font-black text-[#1d4ed8]">420 (+42 DSE)</div><div class="text-slate-600">UG B.Tech Intake</div></div>
+          <div class="bg-orange-50 border border-orange-200 rounded-xl p-3"><div class="text-lg font-black text-[#ea580c]">72 + 60</div><div class="text-slate-600">M.Tech &amp; MBA Intake</div></div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3"><div class="text-lg font-black text-emerald-700">7 Centres</div><div class="text-slate-600">Ph.D. Research (SGBAU)</div></div>
+          <div class="bg-slate-100 border border-slate-200 rounded-xl p-3"><div class="text-lg font-black text-[#143154]">CGPA 3.29</div><div class="text-slate-600">NAAC "A+" Grade</div></div>
+        </div>
+      </div>
+
+      <!-- Official Principal Speaks -->
+      <div class="lg:col-span-5 bg-gradient-to-br from-[#0a1d34] to-[#143154] text-white rounded-2xl p-6 space-y-3 shadow-lg">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Principal Speaks</div>
+        <h3 class="text-lg font-extrabold font-display" id="principalNameHeading">Dr. S. B. Somani</h3>
+        <p class="text-xs text-blue-200 font-semibold">Principal, SSGMCE, Shegaon</p>
+        <blockquote class="text-xs italic text-amber-200 border-l-2 border-[#ea580c] pl-3" id="principalQuoteText">
+          "Education is not just about acquiring knowledge, but about developing character, values, and a spirit of service to humanity."
+        </blockquote>
+        <p class="text-xs text-slate-200 leading-relaxed" id="principalMessageBody"></p>
+      </div>
+    </div>
+
+    <!-- Official Vision, Mission & Core Values -->
+    <div id="officialVisionMissionBox" class="grid grid-cols-1 lg:grid-cols-12 gap-6"></div>
+
+    <!-- 2026-27 Official Seat Matrix & Departments -->
+    <div class="ssgmce-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-extrabold text-[#143154] font-display ssgmce-section-title">Academic Departments (7) &amp; Official 2026-27 Intake</h2>
+        <p class="text-xs text-slate-500 mt-2">UG Choice Codes, PG M.Tech/MBA seats, Ph.D. Research Centres, and 2025-26 Placement records.</p>
+      </div>
+      <div id="officialDepartmentsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1C: DEDICATED ACTIVITIES & PHOTO GALLERY TAB         -->
+  <!-- ========================================================= -->
+  <div id="view-activities" class="tab-view hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 space-y-6 w-full">
+    <div class="ssgmce-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-50 text-[#ea580c] border border-orange-200"><i class="fa-solid fa-camera-retro mr-1"></i> Campus Life, Tech Clubs &amp; Labs</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#143154] font-display ssgmce-section-title mt-2">SSGMCE Activities &amp; Photo Gallery</h2>
+          <p class="text-xs text-slate-500 mt-2">Official photos from ITSA DevSprint, Intel Unnati AI &amp; Deep Learning Lab, seminar hall events, and student chapters.</p>
+        </div>
+        <button onclick="switchTab('events'); scrollToEventsList();" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1d4ed8] hover:bg-[#1e40af] text-white shadow w-fit">
+          <i class="fa-solid fa-calendar-check mr-1"></i> Register for Events
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button onclick="filterActivities('all')" id="actFilter-all" class="act-filter-btn px-3.5 py-1.5 rounded-lg font-bold bg-[#1d4ed8] text-white">All Photos (7)</button>
+        <button onclick="filterActivities('ITSA & Tech Clubs')" id="actFilter-ITSA" class="act-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50">🏆 ITSA &amp; Tech Clubs</button>
+        <button onclick="filterActivities('AI & Deep Learning Lab')" id="actFilter-AI" class="act-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50">🤖 AI &amp; Deep Learning Lab</button>
+        <button onclick="filterActivities('Workshops & Seminars')" id="actFilter-Workshops" class="act-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50">💻 Workshops &amp; Coding</button>
+        <button onclick="filterActivities('Campus Life')" id="actFilter-Campus" class="act-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50">🎓 Campus Life</button>
+      </div>
+      <div id="activitiesGalleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: SCHEDULE CALENDAR                                 -->
+  <!-- ========================================================= -->
+  <div id="view-calendar" class="tab-view hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 w-full">
+    <div class="ssgmce-card rounded-2xl p-6 space-y-6">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div><h2 class="text-2xl font-extrabold text-[#143154] font-display ssgmce-section-title">Interactive Event Schedule</h2></div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="filterCalendarMonth('2026-03')" id="calMonthBtn-03" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1d4ed8] text-white">March 2026</button>
+          <button onclick="filterCalendarMonth('2026-04')" id="calMonthBtn-04" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">April 2026</button>
+          <button onclick="filterCalendarMonth('2026-05')" id="calMonthBtn-05" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">May 2026</button>
+          <button onclick="filterCalendarMonth('2027-01')" id="calMonthBtn-01" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Jan 2027</button>
+        </div>
+      </div>
+      <div id="scheduleTimeline" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 3: NOTICE BOARD                                      -->
+  <!-- ========================================================= -->
+  <div id="view-notices" class="tab-view hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 w-full">
+    <div class="ssgmce-card rounded-2xl p-6 space-y-6">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div><h2 class="text-2xl font-extrabold text-[#143154] font-display ssgmce-section-title">Latest News &amp; Official Notice Board</h2></div>
+        <button onclick="openBroadcastModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#ea580c] text-white shadow"><i class="fa-solid fa-pen-to-square mr-1"></i> Broadcast New Notice</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button onclick="filterNotices('all')" id="noticeFilter-all" class="px-3 py-1 rounded-lg bg-[#1d4ed8] text-white font-bold">All Notices</button>
+        <button onclick="filterNotices('Urgent')" id="noticeFilter-Urgent" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-semibold">🔴 Urgent</button>
+        <button onclick="filterNotices('Schedule Change')" id="noticeFilter-Schedule" class="px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-semibold">🟡 Schedule Updates</button>
+        <button onclick="filterNotices('Results')" id="noticeFilter-Results" class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">🟢 Results &amp; Honours</button>
+        <button onclick="filterNotices('General')" id="noticeFilter-General" class="px-3 py-1 rounded-lg bg-blue-50 text-[#1d4ed8] border border-blue-200 font-semibold">🔵 General</button>
+      </div>
+      <div id="noticesFeed" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 4: STUDENT PORTAL                                    -->
+  <!-- ========================================================= -->
+  <div id="view-student" class="tab-view hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 space-y-6 w-full">
+    <div class="ssgmce-card rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#143154] to-[#1d4ed8] flex items-center justify-center text-2xl font-bold text-white shadow-lg"><span id="studentAvatarInitials">RP</span></div>
+        <div>
+          <h2 class="text-xl font-extrabold text-[#143154] font-display" id="studentDisplayName">Rohit Pawar</h2>
+          <p class="text-xs text-slate-600">Roll No: <span class="font-mono text-[#1d4ed8] font-bold" id="studentDisplayRoll">23CS101</span> &bull; <span id="studentDisplayDept">Computer Science and Engineering</span> &bull; <span id="studentDisplayYear">3rd Year B.Tech</span></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="bg-blue-50 border border-blue-200 rounded-xl px-4 py-2 text-center"><div class="text-xl font-black text-[#1d4ed8]" id="studentStatRegistered">3</div><div class="text-[10px] font-bold uppercase text-slate-600">Registered</div></div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2 text-center"><div class="text-xl font-black text-emerald-600" id="studentStatAttended">2</div><div class="text-[10px] font-bold uppercase text-slate-600">Attended</div></div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl px-4 py-2 text-center"><div class="text-xl font-black text-[#d96b27]" id="studentStatCerts">2</div><div class="text-[10px] font-bold uppercase text-slate-600">Certificates</div></div>
+      </div>
+    </div>
+    <div class="ssgmce-card rounded-2xl p-6 space-y-4">
+      <h3 class="text-lg font-extrabold text-[#143154] font-display">My Registered Events &amp; Digital Passes</h3>
+      <div id="studentRegistrationsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 5: ORGANIZER HUB                                     -->
+  <!-- ========================================================= -->
+  <div id="view-organizer" class="tab-view hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 w-full">
+    <div class="ssgmce-card rounded-2xl p-6 space-y-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div><h2 class="text-2xl font-extrabold text-[#143154] font-display">Event Management &amp; Registration Control</h2></div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openCreateEventModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1d4ed8] text-white shadow"><i class="fa-solid fa-plus-circle mr-1"></i> Create New Event</button>
+          <button onclick="openBroadcastModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#ea580c] text-white shadow"><i class="fa-solid fa-bullhorn mr-1"></i> Broadcast Notice</button>
+          <button onclick="exportRegistrationsToCSV()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow"><i class="fa-solid fa-file-csv mr-1"></i> Export CSV</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4"><span class="text-xs font-bold text-slate-600">Total Events</span><div class="text-2xl font-black text-[#143154] mt-1" id="kpiOrgEvents">8</div></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4"><span class="text-xs font-bold text-slate-600">Total Applicants</span><div class="text-2xl font-black text-[#1d4ed8] mt-1" id="kpiOrgRegistrations">542</div></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4"><span class="text-xs font-bold text-slate-600">Checked-In</span><div class="text-2xl font-black text-emerald-600 mt-1" id="kpiOrgCheckedIn">4</div></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4"><span class="text-xs font-bold text-slate-600">Avg Turnout</span><div class="text-2xl font-black text-[#ea580c] mt-1" id="kpiOrgTurnout">66.7%</div></div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <input type="text" id="adminSearchInput" oninput="renderRegistrationsTable()" placeholder="Search student or roll no..." class="w-full sm:w-72 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900">
+        <div class="flex items-center gap-2">
+          <select id="adminEventFilter" onchange="renderRegistrationsTable()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800"><option value="all">All Events Filter</option></select>
+          <select id="adminStatusFilter" onchange="renderRegistrationsTable()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800"><option value="all">All Statuses</option><option value="Confirmed">Confirmed</option><option value="Pending">Pending</option><option value="Waitlist">Waitlist</option></select>
+        </div>
+      </div>
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-[#143154] text-white uppercase font-semibold text-[11px]"><tr><th class="px-4 py-3">Reg ID</th><th class="px-4 py-3">Student</th><th class="px-4 py-3">Event</th><th class="px-4 py-3">Department</th><th class="px-4 py-3">Type</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Attendance</th><th class="px-4 py-3 text-right">Action</th></tr></thead>
+          <tbody id="registrationsTableBody" class="divide-y divide-slate-200 text-slate-700"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 6: LIVE SCANNER                                      -->
+  <!-- ========================================================= -->
+  <div id="view-scanner" class="tab-view hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-5 ssgmce-card rounded-2xl p-6 space-y-4">
+        <h2 class="text-xl font-extrabold text-[#143154] font-display"><i class="fa-solid fa-qrcode text-emerald-600 mr-1"></i> Live QR &amp; Roll No Check-In</h2>
+        <select id="scannerEventSelect" onchange="updateScannerStats()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"></select>
+        <div class="relative w-full aspect-video rounded-2xl bg-[#0a1d34] border-2 border-dashed border-emerald-400/60 flex flex-col items-center justify-center overflow-hidden p-4">
+          <div class="scanner-laser"></div>
+          <i class="fa-solid fa-camera text-slate-400 text-3xl mb-2"></i>
+          <span class="text-xs text-slate-200">Digital QR Viewfinder Active</span>
+        </div>
+        <div class="flex gap-2">
+          <input type="text" id="manualRollInput" placeholder="e.g. 23CS101" class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono uppercase">
+          <button onclick="performCheckIn()" class="px-4 py-2 bg-emerald-600 text-white font-bold rounded-xl text-xs">Check-In</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button onclick="quickScanStudent('23CS101')" class="px-2.5 py-1 rounded bg-blue-50 text-[#1d4ed8] font-mono text-[11px]">⚡ 23CS101</button>
+          <button onclick="quickScanStudent('22IT204')" class="px-2.5 py-1 rounded bg-purple-50 text-purple-700 font-mono text-[11px]">⚡ 22IT204</button>
+          <button onclick="quickScanStudent('21ME305')" class="px-2.5 py-1 rounded bg-amber-50 text-amber-800 font-mono text-[11px]">⚡ 21ME305</button>
+          <button onclick="quickScanStudent('23EE108')" class="px-2.5 py-1 rounded bg-cyan-50 text-cyan-800 font-mono text-[11px]">⚡ 23EE108</button>
+        </div>
+        <div id="checkInResultCard" class="hidden rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-xs">
+          <div class="font-bold text-slate-900" id="scanResultName"></div>
+          <div class="text-emerald-700" id="scanResultRoll"></div>
+          <div id="scanResultEvent"></div>
+          <div class="font-mono text-emerald-700 font-bold" id="scanResultTime"></div>
+        </div>
+      </div>
+      <div class="lg:col-span-7 ssgmce-card rounded-2xl p-6 space-y-5">
+        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+          <h3 class="text-lg font-extrabold text-[#143154]">Real-Time Turnout Log</h3>
+          <button onclick="resetAttendanceForEvent()" class="text-xs font-bold text-rose-600 hover:underline">Reset Attendance</button>
+        </div>
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2 text-xs">
+          <div class="flex justify-between font-bold"><span>Attendance Rate:</span><span id="scannerTurnoutPercent" class="text-emerald-600">0%</span></div>
+          <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden"><div id="scannerProgressBar" class="bg-gradient-to-r from-[#1d4ed8] to-emerald-500 h-full" style="width: 0%"></div></div>
+          <div class="flex justify-between text-[11px]"><span>Registered: <strong id="scannerCountRegistered">0</strong></span><span>Present: <strong id="scannerCountPresent">0</strong></span><span>Pending: <strong id="scannerCountPending">0</strong></span></div>
+        </div>
+        <div id="recentCheckInsList" class="space-y-2 max-h-80 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 7: ANALYTICS                                         -->
+  <!-- ========================================================= -->
+  <div id="view-analytics" class="tab-view hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 w-full">
+    <div class="ssgmce-card rounded-2xl p-6 space-y-6">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-extrabold text-[#143154] font-display ssgmce-section-title">IQAC &amp; Participation Analytics</h2>
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#143154] text-white">Print Report</button>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5"><h3 class="text-sm font-bold text-[#143154] mb-3">Registrations by Department</h3><div class="relative h-64"><canvas id="deptChart"></canvas></div></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5"><h3 class="text-sm font-bold text-[#143154] mb-3">Events by Category</h3><div class="relative h-64"><canvas id="categoryChart"></canvas></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODALS (LIGHTBOX, INFO, EVENT, REG, PASS, CERT, VERIFY)  -->
+  <!-- ========================================================= -->
+  <div id="photoLightboxModal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden border border-slate-200 shadow-2xl text-slate-800">
+      <div class="relative bg-slate-900">
+        <img id="lightboxImage" src="" alt="Activity Photo" class="w-full max-h-[65vh] object-contain mx-auto">
+        <button onclick="closePhotoLightbox()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 text-white hover:bg-[#ea580c] flex items-center justify-center shadow"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-2">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span id="lightboxCategory" class="px-2.5 py-0.5 rounded-full font-bold bg-blue-100 text-[#1d4ed8]">Category</span>
+          <span id="lightboxDate" class="text-slate-500 font-semibold">2026</span>
+          <span id="lightboxVenue" class="text-slate-500">SSGMCE</span>
+        </div>
+        <h3 id="lightboxTitle" class="text-lg sm:text-xl font-extrabold text-[#143154] font-display">Activity Title</h3>
+        <p id="lightboxCaption" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="infoModal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl p-6 space-y-4 text-slate-800">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 id="infoModalTitle" class="text-lg font-extrabold text-[#143154] font-display">SSGMCE Info</h3>
+        <button onclick="closeInfoModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p id="infoModalBody" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+      <div class="flex justify-end"><button onclick="closeInfoModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#143154] text-white">Close</button></div>
+    </div>
+  </div>
+
+  <div id="eventDetailModal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 shadow-2xl space-y-5 p-6 sm:p-8 text-slate-800">
+      <div class="flex items-start justify-between border-b border-slate-200 pb-4">
+        <div><span id="modalEventCategory" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-[#1d4ed8]">Technical</span><h2 id="modalEventTitle" class="text-2xl font-extrabold text-[#143154] font-display mt-2">Event</h2><p id="modalEventDept" class="text-xs text-slate-500 mt-0.5"></p></div>
+        <button onclick="closeEventDetailModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200"><span class="text-slate-500 block">Date:</span><strong id="modalEventDate"></strong></div>
+        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200"><span class="text-slate-500 block">Time:</span><strong id="modalEventTime"></strong></div>
+        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200"><span class="text-slate-500 block">Venue:</span><strong id="modalEventVenue"></strong></div>
+        <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200"><span class="text-slate-600 block">Entry Fee:</span><strong class="text-emerald-700" id="modalEventFee"></strong></div>
+      </div>
+      <div><h4 class="text-xs font-bold uppercase text-slate-500 mb-1">About the Event</h4><p id="modalEventDesc" class="text-sm text-slate-700"></p></div>
+      <div><h4 class="text-xs font-bold uppercase text-slate-500 mb-2">Schedule</h4><div id="modalEventSchedule" class="space-y-2"></div></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200"><h5 class="font-bold text-[#143154] mb-1">Guidelines:</h5><ul id="modalEventRules" class="list-disc list-inside text-slate-600"></ul></div>
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200"><h5 class="font-bold text-[#143154] mb-1">Coordinators:</h5><p id="modalEventOrganizer" class="font-semibold"></p><p id="modalEventContact" class="text-slate-600 mt-1"></p></div>
+      </div>
+      <div class="flex justify-end gap-3 pt-4 border-t border-slate-200">
+        <button onclick="closeEventDetailModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100">Close</button>
+        <button id="modalRegisterBtn" onclick="openRegistrationModalFromDetail()" class="px-6 py-2.5 rounded-xl text-xs font-bold bg-[#1d4ed8] text-white">Register for Event</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="registrationModal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto border border-slate-200 shadow-2xl p-6 sm:p-8 space-y-5 text-slate-800">
+      <div class="flex items-start justify-between border-b border-slate-200 pb-3">
+        <div><span class="text-[11px] font-bold text-[#ea580c] uppercase">SSGMCE Student Event Registration</span><h2 class="text-xl font-extrabold text-[#143154] font-display" id="regModalEventTitle">Register</h2></div>
+        <button onclick="closeRegistrationModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="onlineRegForm" onsubmit="handleRegistrationSubmit(event)" class="space-y-4 text-xs">
+        <input type="hidden" id="regEventId" value="">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="block font-bold mb-1">Full Name *</label><input type="text" id="regStudentName" required value="Rohit Pawar" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2"></div>
+          <div><label class="block font-bold mb-1">Roll Number *</label><input type="text" id="regRollNo" required value="23CS101" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 font-mono uppercase"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="block font-bold mb-1">Department *</label><select id="regDepartment" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2"><option value="Computer Science and Engineering">Computer Science and Engineering</option><option value="Information Technology">Information Technology</option><option value="Electronics and Telecommunication Engg.">Electronics and Telecommunication Engg.</option><option value="Electrical Engineering (Electronics & Power)">Electrical Engineering (Electronics &amp; Power)</option><option value="Mechanical Engineering">Mechanical Engineering</option><option value="Master of Business Administration (MBA)">Master of Business Administration (MBA)</option><option value="Applied Science and Humanities">Applied Science and Humanities</option></select></div>
+          <div><label class="block font-bold mb-1">Academic Year *</label><select id="regYear" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2"><option value="1st Year B.Tech">1st Year B.Tech</option><option value="2nd Year B.Tech">2nd Year B.Tech</option><option value="3rd Year B.Tech" selected>3rd Year B.Tech</option><option value="Final Year B.Tech">Final Year B.Tech</option><option value="MBA 1st Year">MBA 1st Year</option><option value="MBA 2nd Year">MBA 2nd Year</option></select></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="block font-bold mb-1">Email *</label><input type="email" id="regEmail" required value="rohit.pawar@ssgmce.ac.in" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2"></div>
+          <div><label class="block font-bold mb-1">Phone *</label><input type="tel" id="regPhone" required value="+91 98234 56789" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2"></div>
+        </div>
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+          <div class="flex items-center gap-4"><label class="flex items-center gap-2"><input type="radio" name="regTypeRadio" value="Individual" checked onchange="toggleTeamFields(false)"> Individual</label><label class="flex items-center gap-2"><input type="radio" name="regTypeRadio" value="Team" onchange="toggleTeamFields(true)"> Team (2-4)</label></div>
+          <div id="teamFieldsContainer" class="hidden pt-2 grid grid-cols-2 gap-3 border-t border-slate-200"><input type="text" id="regTeamName" placeholder="Team Name" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5"><select id="regTeamSize" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5"><option value="2">2 Members</option><option value="3" selected>3 Members</option><option value="4">4 Members</option></select></div>
+        </div>
+        <div class="flex items-start gap-2"><input type="checkbox" id="regAgreeCheck" required class="mt-0.5"><label for="regAgreeCheck" class="text-[11px] text-slate-600">I confirm the details and agree to carry my SSGMCE ID card.</label></div>
+        <div class="flex justify-end gap-3 pt-3 border-t border-slate-200"><button type="button" onclick="closeRegistrationModal()" class="px-4 py-2 rounded-xl bg-slate-100">Cancel</button><button type="submit" class="px-6 py-2.5 rounded-xl font-bold bg-[#1d4ed8] text-white">Confirm &amp; Generate Pass</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="passModal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl p-6 space-y-4 text-slate-800">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3"><h3 class="text-base font-extrabold text-[#143154]">Official SSGMCE Digital Event Pass</h3><button onclick="closePassModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button></div>
+      <div id="ticketPrintContainer" class="relative rounded-2xl bg-gradient-to-b from-[#0a1d34] to-[#143154] p-5 space-y-4 text-slate-100">
+        <div class="ticket-cutout-left"></div><div class="ticket-cutout-right"></div>
+        <div class="flex justify-between border-b border-dashed border-white/20 pb-3"><div><div class="text-[11px] font-bold text-amber-200 uppercase" id="ticketCollege">SSGMCE SHEGAON</div><div class="text-[9px] text-blue-200">Official Admit One Pass</div></div><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">VERIFIED</span></div>
+        <div><div class="text-lg font-black text-white" id="ticketEventTitle"></div><div class="text-xs text-amber-300" id="ticketEventDept"></div></div>
+        <div class="grid grid-cols-2 gap-3 text-xs bg-black/25 p-3 rounded-xl"><div><span class="text-blue-200 block text-[10px]">Name</span><strong id="ticketStudentName"></strong></div><div><span class="text-blue-200 block text-[10px]">Roll No</span><strong class="font-mono text-amber-300" id="ticketRollNo"></strong></div><div><span class="text-blue-200 block text-[10px]">Date &amp; Time</span><span id="ticketDateTime"></span></div><div><span class="text-blue-200 block text-[10px]">Venue</span><span id="ticketVenue"></span></div></div>
+        <div class="flex items-center justify-between pt-2 border-t border-dashed border-white/20"><div><div class="text-[10px] text-blue-200">Code</div><div class="text-xs font-mono font-bold" id="ticketCode"></div></div><div class="w-20 h-20 bg-white p-1 rounded-lg flex items-center justify-center"><div id="ticketQRCode"></div></div></div>
+      </div>
+      <div class="flex justify-end gap-3"><button onclick="closePassModal()" class="px-4 py-2 rounded-xl text-xs bg-slate-100">Close</button><button onclick="printTicketPass()" class="px-5 py-2 rounded-xl text-xs font-bold bg-[#1d4ed8] text-white">Print Pass</button></div>
+    </div>
+  </div>
+
+  <div id="certificateModal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full border border-slate-200 shadow-2xl p-6 sm:p-8 space-y-4 text-slate-800">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3"><h3 class="text-base font-extrabold text-[#143154]">Verified Certificate of Participation</h3><button onclick="closeCertModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button></div>
+      <div id="certPrintContainer" class="bg-gradient-to-br from-amber-50 via-white to-blue-50 border-4 border-double border-amber-600/70 rounded-2xl p-8 text-center space-y-4">
+        <div class="text-[11px] font-bold text-[#ea580c] uppercase tracking-widest">Shri Gajanan Shikshan Sanstha's</div>
+        <div class="text-sm uppercase text-[#143154] font-extrabold" id="certCollegeHeading">Shri Sant Gajanan Maharaj College of Engineering, Shegaon</div>
+        <div class="text-2xl font-black text-[#143154] uppercase">Certificate of Participation</div>
+        <div class="text-2xl font-black text-[#1d4ed8]" id="certStudentName"></div>
+        <p class="text-xs text-slate-700">Roll No. <strong id="certRollNo"></strong> &bull; <span id="certDept"></span></p>
+        <div class="text-base font-extrabold text-[#143154] bg-white border border-amber-300 rounded-xl py-2 px-5 inline-block" id="certEventTitle"></div>
+        <p class="text-xs text-slate-600">Date: <span id="certEventDate"></span></p>
+        <div class="pt-5 border-t border-slate-200 grid grid-cols-3 gap-4 text-xs items-end">
+          <div><div class="font-serif italic">Dr. J. M. Patil</div><div class="w-28 h-px bg-slate-400 mx-auto"></div><span>Coordinator</span></div>
+          <div><div class="w-14 h-14 bg-white p-0.5 rounded-lg mx-auto border border-slate-200 flex items-center justify-center"><div id="certQRCode"></div></div><div class="text-[9px] font-mono text-[#d96b27] font-bold" id="certIdDisplay"></div></div>
+          <div><div class="font-serif italic">Dr. S. B. Somani</div><div class="w-28 h-px bg-slate-400 mx-auto"></div><span>Principal, SSGMCE</span></div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-3"><button onclick="closeCertModal()" class="px-4 py-2 rounded-xl text-xs bg-slate-100">Close</button><button onclick="printCertificate()" class="px-5 py-2 rounded-xl text-xs font-bold bg-[#ea580c] text-white">Print Certificate</button></div>
+    </div>
+  </div>
+
+  <div id="createEventModal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto border border-slate-200 shadow-2xl p-6 sm:p-8 space-y-4 text-slate-800">
+      <div class="flex justify-between border-b border-slate-200 pb-3"><h2 class="text-xl font-extrabold text-[#143154]">Publish New SSGMCE Event</h2><button onclick="closeCreateEventModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="createEventForm" onsubmit="handleCreateEventSubmit(event)" class="space-y-3 text-xs">
+        <input type="text" id="newEventTitle" required placeholder="Event Title" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2">
+        <div class="grid grid-cols-2 gap-3">
+          <select id="newEventCategory" required class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2"><option value="Technical">Technical</option><option value="Cultural">Cultural</option><option value="Sports">Sports</option><option value="Workshop">Workshop</option><option value="Seminar">Seminar</option><option value="Competition">Competition</option></select>
+          <select id="newEventDept" required class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2"><option value="Computer Science and Engineering">Computer Science and Engineering</option><option value="Information Technology">Information Technology</option><option value="Electronics and Telecommunication Engg.">Electronics and Telecommunication Engg.</option><option value="Electrical Engineering (Electronics & Power)">Electrical Engineering (E&amp;P)</option><option value="Mechanical Engineering">Mechanical Engineering</option><option value="Master of Business Administration (MBA)">MBA</option><option value="Applied Science and Humanities">Applied Science and Humanities</option><option value="Campus Wide">Campus Wide</option></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3"><input type="date" id="newEventDate" required value="2026-04-18" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2"><input type="text" id="newEventTime" required value="10:00 AM - 04:30 PM" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2"></div>
+        <div class="grid grid-cols-2 gap-3"><input type="text" id="newEventVenue" required value="Seminar Hall 2" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2"><input type="number" id="newEventCapacity" required value="150" min="10" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2"></div>
+        <input type="text" id="newEventOrganizer" required value="Dr. D. D. Nawgaje & Student Committee" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2">
+        <textarea id="newEventDesc" required rows="3" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2">Campus technical/cultural event at SSGMCE Shegaon.</textarea>
+        <div class="flex justify-end gap-3 pt-2"><button type="button" onclick="closeCreateEventModal()" class="px-4 py-2 rounded-xl bg-slate-100">Cancel</button><button type="submit" class="px-5 py-2 rounded-xl font-bold bg-[#1d4ed8] text-white">Publish Event</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="broadcastModal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl p-6 sm:p-8 space-y-4 text-slate-800">
+      <div class="flex justify-between border-b border-slate-200 pb-3"><h2 class="text-xl font-extrabold text-[#143154]">Broadcast Official Update</h2><button onclick="closeBroadcastModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="broadcastForm" onsubmit="handleBroadcastSubmit(event)" class="space-y-3 text-xs">
+        <input type="text" id="broadcastTitle" required placeholder="Headline" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2">
+        <div class="grid grid-cols-2 gap-3"><select id="broadcastPriority" required class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2"><option value="Urgent">Urgent</option><option value="Schedule Change">Schedule Change</option><option value="Results">Results</option><option value="General">General</option></select><select id="broadcastEventSelect" required class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2"><option value="general">Campus Wide</option></select></div>
+        <textarea id="broadcastContent" required rows="3" placeholder="Message..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2"></textarea>
+        <input type="text" id="broadcastAuthor" required value="Prof. J. M. Patil & Tech Council" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2">
+        <div class="flex justify-end gap-3 pt-2"><button type="button" onclick="closeBroadcastModal()" class="px-4 py-2 rounded-xl bg-slate-100">Cancel</button><button type="submit" class="px-5 py-2 rounded-xl font-bold bg-[#ea580c] text-white">Publish Notice</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="verifyModal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full border border-slate-200 shadow-2xl p-6 sm:p-8 space-y-4 text-slate-800">
+      <div class="flex justify-between border-b border-slate-200 pb-3"><h3 class="text-base font-extrabold text-[#143154]">Verify Academic Certificate</h3><button onclick="closeVerifyModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="space-y-3 text-xs">
+        <div class="flex gap-2"><input type="text" id="verifyCertInput" placeholder="e.g. CERT-PURSUIT-2026-101" class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 font-mono uppercase"><button onclick="verifyCertificateById()" class="px-4 py-2 bg-[#1d4ed8] text-white font-bold rounded-xl">Verify</button></div>
+        <div id="verifyResultCard" class="hidden rounded-xl border p-4 space-y-2 mt-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="vivaModal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 shadow-2xl p-6 sm:p-8 space-y-4 text-slate-800">
+      <div class="flex justify-between border-b border-slate-200 pb-3"><h2 class="text-xl font-extrabold text-[#143154]">SSGMCE College Events Management System &mdash; Viva Guide</h2><button onclick="closeVivaModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="text-xs space-y-3 text-slate-700">
+        <p>Integrates official SSGMCE Shegaon structure (7 departments, Activities &amp; Student Chapters, News, Placements) with complete Campus Pulse 6-step event lifecycle: Event Creation &rarr; Student Discovery &rarr; Online Registration &rarr; QR E-Pass &rarr; Gate Check-In Scanner &rarr; Certificate Verification.</p>
+        <div class="flex justify-end"><a href="report.html" class="px-4 py-2 rounded-xl bg-[#143154] text-white font-bold">Open Full Printable Report</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="editCollegeModal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full border border-slate-200 shadow-2xl p-6 space-y-4 text-slate-800">
+      <div class="flex justify-between border-b border-slate-200 pb-3"><h3 class="text-base font-extrabold text-[#143154]">Customize College Details</h3><button onclick="closeEditCollegeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="space-y-3 text-xs">
+        <input type="text" id="inputCollegeName" value="Shri Sant Gajanan Maharaj College of Engineering, Shegaon" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2">
+        <input type="text" id="inputUniversityName" value='An Autonomous Institution | NAAC "A+" Accredited | Estd. 1983' class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2">
+        <div class="flex justify-end gap-3 pt-2"><button onclick="closeEditCollegeModal()" class="px-4 py-2 rounded-xl bg-slate-100">Cancel</button><button onclick="saveCollegeDetails()" class="px-5 py-2 rounded-xl font-bold bg-[#1d4ed8] text-white">Save Changes</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 14. OFFICIAL 4-COLUMN SSGMCE NAVY FOOTER                  -->
+  <!-- ========================================================= -->
+  <footer id="ssgmce-footer-anchor" class="ssgmce-footer border-t border-white/10 mt-14">
+    <div class="bg-[#0a1d34] py-3 border-b border-white/10 text-center text-xs font-extrabold tracking-widest text-amber-300 uppercase">
+      SHRI SANT GAJANAN MAHARAJ COLLEGE OF ENGINEERING, SHEGAON
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs">
+      <!-- Col 1: ABOUT SSGMCE -->
+      <div class="space-y-3">
+        <img src="/assets/ssgmce-footer-logo.png" alt="SSGMCE Official Footer Logo" class="h-12 w-auto object-contain">
+        <h4 class="font-bold text-[#fb923c] uppercase tracking-wider">ABOUT SSGMCE</h4>
+        <div class="text-white font-bold">Engineering education with institutional depth</div>
+        <span class="inline-block px-2 py-0.5 rounded bg-white/10 text-amber-300 font-bold text-[10px]">SINCE 1983</span>
+        <p class="text-slate-300 leading-relaxed">Shri Sant Gajanan Maharaj College of Engineering, Shegaon, Buldhana, Maharashtra is a premier engineering institution affiliated to Sant Gadge Baba Amravati University and approved by AICTE.</p>
+        <div class="flex items-center gap-3 text-base text-slate-300 pt-1">
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="hover:text-[#fb923c]"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="hover:text-[#fb923c]"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="https://x.com/" target="_blank" rel="noopener" class="hover:text-[#fb923c]"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="hover:text-[#fb923c]"><i class="fa-brands fa-facebook"></i></a>
+        </div>
+      </div>
+
+      <!-- Col 2: Quick Links -->
+      <div class="space-y-2.5">
+        <h4 class="font-bold text-[#fb923c] uppercase tracking-wider">Quick Links</h4>
+        <ul class="space-y-1.5 text-slate-200">
+          <li><a href="about.html" class="hover:text-amber-300">About Us</a></li>
+          <li><a href="admissions.html" class="hover:text-amber-300">Admissions</a></li>
+          <li><a href="about.html#departments" class="hover:text-amber-300">Departments</a></li>
+          <li><a href="placements.html" class="hover:text-amber-300">Placements</a></li>
+          <li><a href="research.html" class="hover:text-amber-300">Research</a></li>
+          <li><a href="facilities.html" class="hover:text-amber-300">Facilities</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Important Links -->
+      <div class="space-y-2.5">
+        <h4 class="font-bold text-[#fb923c] uppercase tracking-wider">Important Links</h4>
+        <ul class="space-y-1.5 text-slate-200">
+          <li><a href="https://sgbau.ac.in/" target="_blank" rel="noopener" class="hover:text-amber-300">SGBAU</a></li>
+          <li><a href="https://www.aicte-india.org/" target="_blank" rel="noopener" class="hover:text-amber-300">AICTE</a></li>
+          <li><a href="https://www.education.gov.in/" target="_blank" rel="noopener" class="hover:text-amber-300">MHRD</a></li>
+          <li><a href="https://dtemaharashtra.gov.in/" target="_blank" rel="noopener" class="hover:text-amber-300">DTE Maharashtra</a></li>
+          <li><a href="organizer.html" class="hover:text-amber-300">Events &amp; Organizer Hub</a></li>
+          <li><a href="activities.html" class="hover:text-amber-300">Photo Gallery (Activities)</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Contact Info -->
+      <div class="space-y-2.5">
+        <h4 class="font-bold text-[#fb923c] uppercase tracking-wider">Contact Info</h4>
+        <ul class="space-y-2 text-slate-200">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot text-[#fb923c] mt-0.5"></i><span>Shegaon - 444203, Dist. Buldhana, Maharashtra, India</span></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-[#fb923c]"></i><span>+91-8669638081/82</span></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-[#fb923c]"></i><span>principal@ssgmce.ac.in</span></li>
+          <li><button onclick="resetDemoData()" class="text-rose-300 hover:text-rose-200 font-semibold pt-1"><i class="fa-solid fa-rotate-left mr-1"></i> Reset Demo Data</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="bg-[#071527] border-t border-white/10 py-4 px-4 text-center text-[11px] text-slate-400 space-y-1">
+      <div>&copy; 2026 SSGMCE Shegaon, Buldhana, Maharashtra. All Rights Reserved.</div>
+      <div>Developed by the Students of CSE Department, SSGMCE Shegaon, Buldhana, Maharashtra.</div>
+    </div>
+  </footer>
+
+  <!-- Floating Scroll-to-Top Button -->
+  <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to top"
+          class="no-print fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-[#143154] hover:bg-[#ea580c] text-white shadow-xl border border-white/20 flex items-center justify-center transition-colors">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT CORE                                           -->
+  <!-- ========================================================= -->
+  <script>
+    let currentRole = 'student';
+    let currentCategoryFilter = 'all';
+    let currentNoticeFilter = 'all';
+    let currentActivityFilter = 'all';
+    let currentCalendarMonth = '2026-03';
+    let activeEventForDetail = null;
+    let welcomeSlideIdx = 0;
+
+    let eventsData = [];
+    let registrationsData = [];
+    let announcementsData = [];
+    let collegeConfig = { ...window.CEMS_SEED.INITIAL_COLLEGE_CONFIG };
+
+    function initData() {
+      const seeded = window.CEMS_SEED.ensureSeeded(false);
+      eventsData = seeded.events;
+      registrationsData = seeded.registrations;
+      announcementsData = seeded.announcements;
+      collegeConfig = seeded.college || { ...window.CEMS_SEED.INITIAL_COLLEGE_CONFIG };
+      updateCollegeHeader();
+    }
+
+    function saveData() {
+      localStorage.setItem(window.CEMS_SEED.EVENTS_KEY, JSON.stringify(eventsData));
+      localStorage.setItem(window.CEMS_SEED.REGS_KEY, JSON.stringify(registrationsData));
+      localStorage.setItem(window.CEMS_SEED.ANN_KEY, JSON.stringify(announcementsData));
+      localStorage.setItem(window.CEMS_SEED.COLLEGE_KEY, JSON.stringify(collegeConfig));
+    }
+
+    function resetDemoData() {
+      if (confirm('Reset all sample events, registrations, and attendance to default SSGMCE demo state?')) {
+        window.CEMS_SEED.ensureSeeded(true);
+        initData();
+        renderAllViews();
+        alert('SSGMCE demo state restored successfully!');
+      }
+    }
+
+    function scrollToSection(id) {
+      switchTab('events');
+      setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 80);
+    }
+
+    function scrollToFooter() {
+      const el = document.getElementById('ssgmce-footer-anchor');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openInfoModal(title, body) {
+      document.getElementById('infoModalTitle').textContent = title;
+      document.getElementById('infoModalBody').textContent = body;
+      document.getElementById('infoModal').classList.remove('hidden');
+    }
+    function closeInfoModal() { document.getElementById('infoModal').classList.add('hidden'); }
+
+    function toggleCorner(key) {
+      ['co', 'extra', 'vol', 'sports'].forEach(k => {
+        const el = document.getElementById('corner-' + k);
+        if (el) el.classList.toggle('hidden', k !== key ? true : !el.classList.contains('hidden'));
+      });
+    }
+
+    function moveWelcomeSlider(dir) {
+      const photos = window.CEMS_SEED.ACTIVITY_PHOTOS || [];
+      if (photos.length === 0) return;
+      welcomeSlideIdx = (welcomeSlideIdx + dir + photos.length) % photos.length;
+      const item = photos[welcomeSlideIdx];
+      document.getElementById('welcomeSliderImg').src = item.image;
+      document.getElementById('welcomeSliderCaption').textContent = item.title + ' — ' + item.venue;
+    }
+
+    /* ROLES & TABS */
+    function setRole(role) {
+      currentRole = role;
+      ['student', 'organizer', 'admin'].forEach(r => {
+        const btn = document.getElementById('roleBtn-' + r);
+        if (btn) btn.className = r === role ? 'px-2 py-1 rounded font-semibold transition-all bg-[#ea580c] text-white shadow' : 'px-2 py-1 rounded font-semibold transition-all text-blue-100 hover:text-white';
+      });
+      const roleTitle = document.getElementById('currentRoleTitle');
+      const roleDesc = document.getElementById('currentRoleDesc');
+      if (role === 'student') { roleTitle.textContent = 'Student Mode'; roleDesc.textContent = 'SSGMCE Official Portal: Explore academics, campus activities gallery, upcoming events, digital QR passes, and verified certificates.'; }
+      else if (role === 'organizer') { roleTitle.textContent = 'Event Organizer Mode'; roleDesc.textContent = 'Publish new events, manage student registrations, export CSV data, broadcast updates, and scan attendance.'; }
+      else { roleTitle.textContent = 'Faculty / Academic Admin Mode'; roleDesc.textContent = 'Review campus-wide turnout, inspect 7-department engagement analytics, and audit verified certificates.'; }
+      document.querySelectorAll('.organizer-only').forEach(el => el.classList.toggle('hidden', !(role === 'organizer' || role === 'admin')));
+      renderAllViews();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-view').forEach(view => view.classList.add('hidden'));
+      const activeView = document.getElementById('view-' + tabId);
+      if (activeView) activeView.classList.remove('hidden');
+      const mob = document.getElementById('mobileMenu');
+      if (mob) mob.classList.add('hidden');
+      if (tabId === 'analytics') setTimeout(renderAnalyticsCharts, 100);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() { const mob = document.getElementById('mobileMenu'); if (mob) mob.classList.toggle('hidden'); }
+    function scrollToEventsList() { switchTab('events'); setTimeout(() => { const el = document.getElementById('eventsCatalogSection'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 60); }
+
+    /* SSGMCE HOME SECTIONS RENDERING */
+    function renderSSGMCEHomeBlocks() {
+      // Notification Marquee
+      const marquee = document.getElementById('notificationMarquee');
+      const notes = window.CEMS_SEED.NOTIFICATION_ITEMS || [];
+      if (marquee && notes.length) {
+        const itemsHtml = notes.map(n => '<span class="whitespace-nowrap flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#ea580c]"></span>' + n + '</span>').join('');
+        marquee.innerHTML = itemsHtml + itemsHtml;
+      }
+
+      // Activities Mega-Menu 22 clubs
+      const megaGrid = document.getElementById('activitiesMegaGrid');
+      const clubs = window.CEMS_SEED.ACTIVITIES_CLUBS || [];
+      if (megaGrid) {
+        megaGrid.innerHTML = clubs.map(c =>
+          '<button onclick="switchTab(\'activities\')" class="text-left px-2 py-1.5 rounded-lg hover:bg-orange-50 hover:text-[#ea580c] font-semibold text-slate-700 truncate">' + c + '</button>'
+        ).join('');
+      }
+
+      // Leadership Desk (Principal + 7 HODs + Registrar)
+      const leadGrid = document.getElementById('leadershipGrid');
+      const leaders = window.CEMS_SEED.FACULTY_LEADERSHIP || [];
+      if (leadGrid) {
+        leadGrid.innerHTML = leaders.map(f =>
+          '<div class="ssgmce-card rounded-2xl p-4 flex items-center gap-3.5">' +
+            '<div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#143154] to-[#1d4ed8] text-white font-extrabold flex items-center justify-center shrink-0">' + f.initials + '</div>' +
+            '<div class="min-w-0">' +
+              '<div class="text-sm font-extrabold text-[#143154] truncate">' + f.name + '</div>' +
+              '<div class="text-[11px] font-semibold text-[#ea580c] truncate">' + f.role + '</div>' +
+              '<div class="text-[10px] text-slate-500 font-mono truncate">' + f.email + '</div>' +
+            '</div>' +
+          '</div>'
+        ).join('');
+      }
+
+      // Prestigious Alumni Marquee
+      const alumniBox = document.getElementById('alumniMarqueeTrack');
+      const alumni = window.CEMS_SEED.PRESTIGIOUS_ALUMNI || [];
+      if (alumniBox && alumni.length) {
+        const cards = alumni.map(a =>
+          '<div class="w-60 shrink-0 bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">' +
+            '<div class="w-9 h-9 rounded-full bg-[#143154] text-amber-300 flex items-center justify-center text-xs font-bold"><i class="fa-solid fa-user-tie"></i></div>' +
+            '<div class="text-sm font-extrabold text-[#143154]">' + a.name + '</div>' +
+            '<div class="text-[11px] text-slate-600 leading-snug">' + a.title + '</div>' +
+          '</div>'
+        ).join('');
+        alumniBox.innerHTML = cards + cards;
+      }
+
+      // Recruiters & 2025-26 Dept Placements
+      const deptP = document.getElementById('deptPlacementsStrip');
+      const pStats = window.CEMS_SEED.OFFICIAL_INSTITUTION_DATA && window.CEMS_SEED.OFFICIAL_INSTITUTION_DATA.placements;
+      if (deptP && pStats && pStats.dept2025_26) {
+        deptP.innerHTML = pStats.dept2025_26.map(d =>
+          '<div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5"><div class="text-base font-black text-[#143154]">' + d.placed + '</div><div class="text-[10px] font-semibold text-slate-600">' + d.dept + '</div></div>'
+        ).join('');
+      }
+      const recBox = document.getElementById('recruitersStrip');
+      const recs = window.CEMS_SEED.RECRUITERS || [];
+      if (recBox) {
+        recBox.innerHTML = recs.map(r =>
+          '<div class="px-5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-extrabold font-display text-sm text-[#143154] shadow-sm">' + r + '</div>'
+        ).join('');
+      }
+
+      // Vision, Mission, Core Values & Principal Speaks
+      const inst = window.CEMS_SEED.OFFICIAL_INSTITUTION_DATA;
+      if (inst) {
+        const pBody = document.getElementById('principalMessageBody');
+        if (pBody && inst.principalMessage) {
+          document.getElementById('principalNameHeading').textContent = inst.principalMessage.name;
+          document.getElementById('principalQuoteText').textContent = '"' + inst.principalMessage.quote + '"';
+          pBody.textContent = inst.principalMessage.body;
+        }
+        const vmBox = document.getElementById('officialVisionMissionBox');
+        if (vmBox) {
+          vmBox.innerHTML =
+            '<div class="lg:col-span-6 ssgmce-card rounded-3xl p-6 space-y-4">' +
+              '<h3 class="text-xl font-extrabold text-[#143154] font-display ssgmce-section-title">Our Vision &amp; Mission</h3>' +
+              '<div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs text-[#143154] leading-relaxed"><strong class="block text-[#1d4ed8] uppercase mb-1">Vision</strong>' + inst.vision + '</div>' +
+              '<div class="space-y-2 text-xs text-slate-700"><strong class="block text-[#ea580c] uppercase">Mission</strong><ul class="list-disc list-inside space-y-1.5">' + inst.mission.map(m => '<li>' + m + '</li>').join('') + '</ul></div>' +
+            '</div>' +
+            '<div class="lg:col-span-6 ssgmce-card rounded-3xl p-6 space-y-4">' +
+              '<h3 class="text-xl font-extrabold text-[#143154] font-display ssgmce-section-title">Core Values &amp; Goals</h3>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">' + inst.coreValues.map(v => '<div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><strong class="text-[#143154] block">' + v.title + '</strong><span class="text-slate-600">' + v.desc + '</span></div>').join('') + '</div>' +
+              '<div class="pt-2 border-t border-slate-200 text-xs"><strong class="text-[#143154] block mb-1.5">Institutional Goals:</strong><div class="flex flex-wrap gap-1.5">' + inst.goals.map(g => '<span class="px-2.5 py-1 rounded-full bg-orange-50 text-[#ea580c] border border-orange-200 font-semibold text-[11px]">' + g + '</span>').join('') + '</div></div>' +
+            '</div>';
+        }
+      }
+    }
+
+    function renderDepartmentsSection() {
+      const grid = document.getElementById('officialDepartmentsGrid');
+      if (!grid || !window.CEMS_SEED.OFFICIAL_DEPARTMENTS) return;
+      grid.innerHTML = window.CEMS_SEED.OFFICIAL_DEPARTMENTS.map(dept =>
+        '<div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 hover:border-[#1d4ed8]/50 transition-colors flex flex-col justify-between space-y-3">' +
+          '<div class="space-y-2"><div class="flex items-center justify-between"><span class="w-10 h-10 rounded-xl bg-[#143154] text-amber-300 flex items-center justify-center text-base"><i class="fa-solid ' + dept.icon + '"></i></span><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-[#1d4ed8]">' + dept.short + '</span></div>' +
+          '<h3 class="text-base font-extrabold text-[#143154] font-display">' + dept.name + '</h3><p class="text-[11px] font-semibold text-[#ea580c]">' + dept.programs + '</p><p class="text-xs text-slate-600">' + dept.highlight + '</p></div>' +
+          '<button onclick="filterEventsByDepartment(\'' + dept.name + '\')" class="text-left text-xs font-bold text-[#1d4ed8] hover:text-[#ea580c]">View Department Events &rarr;</button>' +
+        '</div>'
+      ).join('');
+    }
+
+    function filterEventsByDepartment(deptName) {
+      const sel = document.getElementById('departmentFilterSelect');
+      if (sel) sel.value = deptName;
+      switchTab('events');
+      renderEventsList();
+      setTimeout(() => document.getElementById('eventsCatalogSection').scrollIntoView({ behavior: 'smooth' }), 80);
+    }
+
+    /* ACTIVITIES GALLERY + LIGHTBOX */
+    function renderHomeActivitiesPreview() {
+      const box = document.getElementById('homeActivitiesPreview');
+      const photos = window.CEMS_SEED.ACTIVITY_PHOTOS || [];
+      if (!box) return;
+      box.innerHTML = photos.map(item =>
+        '<div onclick="openPhotoLightbox(\'' + item.id + '\')" class="cursor-pointer group rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 hover:border-[#ea580c] transition-all shadow-sm">' +
+          '<div class="relative h-44 overflow-hidden bg-slate-200">' +
+            '<img src="' + item.image + '" alt="' + item.title + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">' +
+            '<div class="absolute inset-0 bg-gradient-to-t from-[#0a1d34]/80 via-transparent to-transparent"></div>' +
+            '<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ea580c] text-white">' + item.category + '</span>' +
+            '<div class="absolute bottom-2.5 left-3 right-3 text-white"><div class="text-xs font-extrabold leading-snug line-clamp-2">' + item.title + '</div></div>' +
+          '</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    function filterActivities(cat) {
+      currentActivityFilter = cat;
+      const map = { 'all': 'actFilter-all', 'ITSA & Tech Clubs': 'actFilter-ITSA', 'AI & Deep Learning Lab': 'actFilter-AI', 'Workshops & Seminars': 'actFilter-Workshops', 'Campus Life': 'actFilter-Campus' };
+      document.querySelectorAll('.act-filter-btn').forEach(btn => btn.className = 'act-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50');
+      const active = document.getElementById(map[cat]);
+      if (active) active.className = 'act-filter-btn px-3.5 py-1.5 rounded-lg font-bold bg-[#1d4ed8] text-white';
+      renderActivitiesGallery();
+    }
+
+    function renderActivitiesGallery() {
+      const grid = document.getElementById('activitiesGalleryGrid');
+      const photos = window.CEMS_SEED.ACTIVITY_PHOTOS || [];
+      if (!grid) return;
+      const filtered = photos.filter(p => currentActivityFilter === 'all' || p.category === currentActivityFilter);
+      grid.innerHTML = filtered.map(item =>
+        '<div onclick="openPhotoLightbox(\'' + item.id + '\')" class="cursor-pointer bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 hover:border-[#1d4ed8] transition-all shadow-sm group flex flex-col justify-between">' +
+          '<div class="relative h-56 overflow-hidden bg-slate-200">' +
+            '<img src="' + item.image + '" alt="' + item.title + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">' +
+            '<div class="absolute top-3 left-3"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#143154]/90 text-amber-300">' + item.category + '</span></div>' +
+            '<div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-black/70 text-white"><i class="fa-solid fa-expand mr-1"></i> View</div>' +
+          '</div>' +
+          '<div class="p-4 space-y-1.5"><h3 class="text-sm font-extrabold text-[#143154] font-display group-hover:text-[#1d4ed8]">' + item.title + '</h3><p class="text-[11px] text-[#ea580c] font-semibold"><i class="fa-solid fa-location-dot mr-1"></i> ' + item.venue + ' &bull; ' + item.date + '</p><p class="text-xs text-slate-600 line-clamp-2">' + item.caption + '</p></div>' +
+        '</div>'
+      ).join('');
+    }
+
+    function openPhotoLightbox(photoId) {
+      const item = (window.CEMS_SEED.ACTIVITY_PHOTOS || []).find(p => p.id === photoId);
+      if (!item) return;
+      document.getElementById('lightboxImage').src = item.image;
+      document.getElementById('lightboxCategory').textContent = item.category;
+      document.getElementById('lightboxDate').textContent = item.date;
+      document.getElementById('lightboxVenue').textContent = item.venue;
+      document.getElementById('lightboxTitle').textContent = item.title;
+      document.getElementById('lightboxCaption').textContent = item.caption;
+      document.getElementById('photoLightboxModal').classList.remove('hidden');
+    }
+    function closePhotoLightbox() { document.getElementById('photoLightboxModal').classList.add('hidden'); }
+
+    function renderHomeLatestNews() {
+      const box = document.getElementById('homeLatestNewsList');
+      if (!box) return;
+      box.innerHTML = announcementsData.slice(0, 4).map(ann =>
+        '<div onclick="switchTab(\'notices\')" class="cursor-pointer p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#1d4ed8]/50 transition-colors space-y-1">' +
+          '<div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-[#143154] text-white text-[10px] font-bold">' + ann.date + '</span><span class="text-[10px] font-bold uppercase text-[#ea580c]">' + ann.priority + '</span></div>' +
+          '<h4 class="text-xs sm:text-sm font-extrabold text-[#143154]">' + ann.title + '</h4>' +
+          '<p class="text-[11px] text-slate-600 line-clamp-2">' + ann.content + '</p>' +
+        '</div>'
+      ).join('');
+    }
+
+    /* EVENTS, REGISTRATION, PASS, CERT, SCANNER, ANALYTICS */
+    function filterCategory(cat) {
+      currentCategoryFilter = cat;
+      document.querySelectorAll('.cat-filter-btn').forEach(btn => btn.className = 'cat-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50 whitespace-nowrap');
+      const activeBtn = document.getElementById('catBtn-' + cat);
+      if (activeBtn) activeBtn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-lg font-bold bg-[#1d4ed8] text-white whitespace-nowrap shadow-sm';
+      renderEventsList();
+    }
+
+    function renderEventsList() {
+      const grid = document.getElementById('eventsGrid');
+      const q = (document.getElementById('eventSearchInput').value || '').toLowerCase();
+      const dept = document.getElementById('departmentFilterSelect').value;
+      const filtered = eventsData.filter(evt =>
+        (currentCategoryFilter === 'all' || evt.category.toLowerCase() === currentCategoryFilter.toLowerCase()) &&
+        (dept === 'all' || evt.department.toLowerCase() === dept.toLowerCase()) &&
+        (evt.title.toLowerCase().includes(q) || evt.description.toLowerCase().includes(q) || evt.venue.toLowerCase().includes(q))
+      );
+      document.getElementById('eventsCountSubtitle').textContent = 'Showing ' + filtered.length + ' events matching criteria';
+      if (filtered.length === 0) { grid.innerHTML = '<div class="col-span-full text-center py-10 text-slate-500">No events found matching your filter.</div>'; return; }
+      grid.innerHTML = filtered.map(evt => {
+        const pct = Math.min(100, Math.round((evt.registeredCount / evt.capacity) * 100));
+        const isReg = registrationsData.some(r => r.eventId === evt.id && r.rollNo === '23CS101');
+        return '<div class="ssgmce-card rounded-2xl overflow-hidden flex flex-col justify-between group">' +
+          '<div><div class="relative h-44 overflow-hidden bg-slate-200"><img src="' + (evt.image || '/assets/activities/itsadevsprint-ceremony.jpg') + '" alt="' + evt.title + '" onerror="this.style.display=\'none\'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><div class="absolute inset-0 bg-gradient-to-t from-[#0a1d34]/75 via-transparent"></div><span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#1d4ed8] text-white">' + evt.category + '</span><span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[11px] bg-[#143154]/90 text-white font-semibold">' + evt.date + '</span></div>' +
+          '<div class="p-5 space-y-2.5"><h3 class="text-base font-extrabold text-[#143154] font-display line-clamp-2">' + evt.title + '</h3><p class="text-xs text-[#ea580c] font-semibold">' + evt.department + '</p><div class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200"><div><i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>' + evt.venue + '</div><div><i class="fa-regular fa-clock text-[#1d4ed8] mr-1"></i>' + evt.time + '</div></div><div class="space-y-1"><div class="flex justify-between text-[11px] font-bold"><span>Seats Filled</span><span>' + evt.registeredCount + ' / ' + evt.capacity + ' (' + pct + '%)</span></div><div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden"><div class="bg-gradient-to-r from-[#1d4ed8] to-[#ea580c] h-full" style="width:' + pct + '%"></div></div></div></div></div>' +
+          '<div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between"><button onclick="openEventDetailModal(\'' + evt.id + '\')" class="text-xs font-bold text-[#143154] hover:text-[#ea580c]">View Details</button>' +
+          (isReg ? '<button onclick="openPassForEvent(\'' + evt.id + '\')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white">View Pass</button>' : '<button onclick="openRegistrationModal(\'' + evt.id + '\')" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-[#1d4ed8] text-white">Register</button>') +
+          '</div></div>';
+      }).join('');
+    }
+
+    function openEventDetailModal(eventId) {
+      const evt = eventsData.find(e => e.id === eventId); if (!evt) return; activeEventForDetail = evt;
+      document.getElementById('modalEventCategory').textContent = evt.category; document.getElementById('modalEventTitle').textContent = evt.title;
+      document.getElementById('modalEventDept').textContent = evt.department; document.getElementById('modalEventDate').textContent = evt.date;
+      document.getElementById('modalEventTime').textContent = evt.time; document.getElementById('modalEventVenue').textContent = evt.venue;
+      document.getElementById('modalEventFee').textContent = evt.fee; document.getElementById('modalEventDesc').textContent = evt.description;
+      document.getElementById('modalEventOrganizer').textContent = evt.organizer; document.getElementById('modalEventContact').textContent = evt.contact;
+      document.getElementById('modalEventRules').innerHTML = (evt.rules || []).map(r => '<li>' + r + '</li>').join('');
+      document.getElementById('modalEventSchedule').innerHTML = (evt.schedule || []).map(s => '<div class="flex gap-3 p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs"><strong class="font-mono text-[#1d4ed8]">' + s.time + '</strong><span>' + s.title + '</span></div>').join('');
+      document.getElementById('eventDetailModal').classList.remove('hidden');
+    }
+    function closeEventDetailModal() { document.getElementById('eventDetailModal').classList.add('hidden'); }
+    function openRegistrationModalFromDetail() { closeEventDetailModal(); if (activeEventForDetail) openRegistrationModal(activeEventForDetail.id); }
+    function openRegistrationModal(eventId) { const evt = eventsData.find(e => e.id === eventId); if (!evt) return; document.getElementById('regEventId').value = evt.id; document.getElementById('regModalEventTitle').textContent = 'Register: ' + evt.title; document.getElementById('registrationModal').classList.remove('hidden'); }
+    function closeRegistrationModal() { document.getElementById('registrationModal').classList.add('hidden'); }
+    function toggleTeamFields(isTeam) { document.getElementById('teamFieldsContainer').classList.toggle('hidden', !isTeam); }
+
+    function handleRegistrationSubmit(e) {
+      e.preventDefault();
+      const eventId = document.getElementById('regEventId').value;
+      const evt = eventsData.find(ev => ev.id === eventId); if (!evt) return;
+      const name = document.getElementById('regStudentName').value.trim();
+      const roll = document.getElementById('regRollNo').value.trim().toUpperCase();
+      if (registrationsData.some(r => r.eventId === eventId && r.rollNo === roll)) { alert('Already registered with Roll No ' + roll); return; }
+      const isTeam = document.querySelector('input[name="regTypeRadio"]:checked').value === 'Team';
+      const teamSize = isTeam ? parseInt(document.getElementById('regTeamSize').value, 10) : 1;
+      const newReg = {
+        id: 'REG-2026-' + (Math.floor(Math.random() * 900) + 100), eventId: evt.id, eventTitle: evt.title, studentName: name, rollNo: roll,
+        department: document.getElementById('regDepartment').value, year: document.getElementById('regYear').value,
+        email: document.getElementById('regEmail').value.trim(), phone: document.getElementById('regPhone').value.trim(),
+        type: isTeam ? 'Team' : 'Individual', teamName: isTeam ? (document.getElementById('regTeamName').value.trim() || 'Team ' + roll) : '',
+        teamSize, status: 'Confirmed', attended: false, checkedInAt: null,
+        ticketCode: 'PASS-' + evt.id.toUpperCase() + '-' + roll, certificateId: 'CERT-' + evt.id.toUpperCase() + '-' + roll
+      };
+      registrationsData.unshift(newReg); evt.registeredCount += teamSize; saveData();
+      if (typeof confetti === 'function') confetti({ particleCount: 70, spread: 65, origin: { y: 0.6 } });
+      closeRegistrationModal(); renderAllViews(); setTimeout(() => showTicketPassModal(newReg, evt), 300);
+    }
+
+    function openPassForEvent(eventId) { const reg = registrationsData.find(r => r.eventId === eventId && r.rollNo === '23CS101'); const evt = eventsData.find(e => e.id === eventId); if (reg && evt) showTicketPassModal(reg, evt); }
+    function showTicketPassModal(reg, evt) {
+      if (!reg) return;
+      document.getElementById('ticketCollege').textContent = collegeConfig.name.toUpperCase();
+      document.getElementById('ticketEventTitle').textContent = evt ? evt.title : reg.eventTitle;
+      document.getElementById('ticketEventDept').textContent = evt ? evt.department : reg.department;
+      document.getElementById('ticketStudentName').textContent = reg.studentName; document.getElementById('ticketRollNo').textContent = reg.rollNo;
+      document.getElementById('ticketDateTime').textContent = (evt ? evt.date : '2026') + ' • ' + (evt ? evt.time : '09:00 AM');
+      document.getElementById('ticketVenue').textContent = evt ? evt.venue : 'SSGMCE Campus'; document.getElementById('ticketCode').textContent = reg.ticketCode;
+      const qr = document.getElementById('ticketQRCode'); qr.innerHTML = '';
+      if (typeof QRCode === 'function') new QRCode(qr, { text: 'CAMPUS-PASS:' + reg.ticketCode + '|' + reg.rollNo, width: 72, height: 72 });
+      document.getElementById('passModal').classList.remove('hidden');
+    }
+    function closePassModal() { document.getElementById('passModal').classList.add('hidden'); }
+    function printTicketPass() { const w = window.open('', '', 'width=700,height=600'); w.document.write('<html><head><title>Pass</title><script src="https://cdn.tailwindcss.com"><\/script></head><body class="p-8">' + document.getElementById('ticketPrintContainer').outerHTML + '</body></html>'); w.document.close(); setTimeout(() => w.print(), 500); }
+
+    function showCertificateModal(reg, evt) {
+      if (!reg) return;
+      document.getElementById('certCollegeHeading').textContent = collegeConfig.name; document.getElementById('certStudentName').textContent = reg.studentName;
+      document.getElementById('certRollNo').textContent = reg.rollNo; document.getElementById('certDept').textContent = reg.department;
+      document.getElementById('certEventTitle').textContent = evt ? evt.title : reg.eventTitle; document.getElementById('certEventDate').textContent = evt ? evt.date : '2026';
+      document.getElementById('certIdDisplay').textContent = 'ID: ' + reg.certificateId;
+      const qr = document.getElementById('certQRCode'); qr.innerHTML = '';
+      if (typeof QRCode === 'function') new QRCode(qr, { text: 'VERIFIED:' + reg.certificateId, width: 48, height: 48 });
+      document.getElementById('certificateModal').classList.remove('hidden');
+    }
+    function closeCertModal() { document.getElementById('certificateModal').classList.add('hidden'); }
+    function printCertificate() { const w = window.open('', '', 'width=900,height=700'); w.document.write('<html><head><title>Certificate</title><script src="https://cdn.tailwindcss.com"><\/script></head><body class="p-8">' + document.getElementById('certPrintContainer').outerHTML + '</body></html>'); w.document.close(); setTimeout(() => w.print(), 500); }
+
+    function renderStudentDashboard() {
+      const myRegs = registrationsData.filter(r => r.rollNo === '23CS101');
+      document.getElementById('studentStatRegistered').textContent = myRegs.length;
+      const att = myRegs.filter(r => r.attended).length;
+      document.getElementById('studentStatAttended').textContent = att; document.getElementById('studentStatCerts').textContent = att;
+      const grid = document.getElementById('studentRegistrationsGrid');
+      grid.innerHTML = myRegs.map(reg => {
+        const evt = eventsData.find(e => e.id === reg.eventId);
+        return '<div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">' +
+          '<div class="flex justify-between"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ' + (reg.attended ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-[#1d4ed8]') + '">' + (reg.attended ? 'Attended' : 'Confirmed') + '</span><span class="text-[10px] font-mono text-slate-500">' + reg.id + '</span></div>' +
+          '<h4 class="text-base font-extrabold text-[#143154]">' + reg.eventTitle + '</h4><p class="text-xs text-slate-600">' + (evt ? evt.date + ' • ' + evt.venue : '') + '</p>' +
+          '<div class="pt-3 border-t border-slate-200 flex justify-between"><button onclick="showTicketPassModal(registrationsData.find(r=>r.id===\'' + reg.id + '\'), eventsData.find(e=>e.id===\'' + reg.eventId + '\'))" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1d4ed8] text-white">Digital Pass</button>' +
+          (reg.attended ? '<button onclick="showCertificateModal(registrationsData.find(r=>r.id===\'' + reg.id + '\'), eventsData.find(e=>e.id===\'' + reg.eventId + '\'))" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#ea580c] text-white">Certificate</button>' : '<button onclick="simulateStudentCheckIn(\'' + reg.id + '\')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Test Check-In</button>') +
+          '</div></div>';
+      }).join('');
+    }
+    function simulateStudentCheckIn(regId) { const reg = registrationsData.find(r => r.id === regId); if (reg) { reg.attended = true; reg.checkedInAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); saveData(); renderAllViews(); } }
+
+    function filterCalendarMonth(m) {
+      currentCalendarMonth = m;
+      document.querySelectorAll('[id^="calMonthBtn-"]').forEach(btn => btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700');
+      const a = document.getElementById('calMonthBtn-' + m.split('-')[1]); if (a) a.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1d4ed8] text-white';
+      renderCalendar();
+    }
+    function renderCalendar() {
+      const box = document.getElementById('scheduleTimeline');
+      const filtered = eventsData.filter(e => e.date.startsWith(currentCalendarMonth)).sort((a, b) => a.date.localeCompare(b.date));
+      if (!filtered.length) { box.innerHTML = '<div class="text-center py-8 text-slate-500">No events scheduled in this month.</div>'; return; }
+      box.innerHTML = filtered.map(evt =>
+        '<div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col md:flex-row justify-between gap-4 items-start md:items-center">' +
+          '<div class="flex items-start gap-4"><div class="w-16 p-2 rounded-xl bg-[#143154] text-white text-center shrink-0"><span class="block text-[10px] font-bold text-amber-300 uppercase">' + new Date(evt.date + 'T00:00:00').toLocaleString('default', { month: 'short' }) + '</span><span class="block text-xl font-black">' + evt.date.split('-')[2] + '</span></div><div><span class="text-xs font-bold text-[#1d4ed8]">' + evt.category + '</span> &bull; <span class="text-xs text-slate-500">' + evt.time + '</span><h4 class="text-base font-extrabold text-[#143154]">' + evt.title + '</h4><p class="text-xs text-slate-600">' + evt.venue + '</p></div></div>' +
+          '<div class="flex gap-2"><button onclick="openEventDetailModal(\'' + evt.id + '\')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300">Details</button><button onclick="openRegistrationModal(\'' + evt.id + '\')" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-[#1d4ed8] text-white">Register</button></div>' +
+        '</div>'
+      ).join('');
+    }
+
+    function filterNotices(p) { currentNoticeFilter = p; renderNotices(); }
+    function renderNotices() {
+      const feed = document.getElementById('noticesFeed');
+      const badgeEl = document.getElementById('unreadNoticesBadge'); if (badgeEl) badgeEl.textContent = announcementsData.length;
+      const filtered = announcementsData.filter(a => currentNoticeFilter === 'all' || a.priority === currentNoticeFilter);
+      if (!filtered.length) { feed.innerHTML = '<div class="text-center py-8 text-slate-500">No notices found.</div>'; return; }
+      feed.innerHTML = filtered.map(ann =>
+        '<div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-2"><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded bg-[#143154] text-white text-[11px] font-bold">' + ann.date + '</span><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-[#ea580c]">' + ann.priority + '</span><h4 class="text-sm font-extrabold text-[#143154]">' + ann.title + '</h4></div><p class="text-xs text-slate-700">' + ann.content + '</p><div class="text-[11px] text-slate-500 flex justify-between pt-2 border-t border-slate-200"><span>' + (ann.targetEventTitle || 'Campus Wide') + '</span><strong class="text-[#ea580c]">' + ann.author + '</strong></div></div>'
+      ).join('');
+    }
+
+    function renderRegistrationsTable() {
+      const ef = document.getElementById('adminEventFilter');
+      if (ef) { const prev = ef.value || 'all'; ef.innerHTML = '<option value="all">All Events Filter</option>'; eventsData.forEach(e => { const o = document.createElement('option'); o.value = e.id; o.textContent = e.title; ef.appendChild(o); }); ef.value = Array.from(ef.options).some(o => o.value === prev) ? prev : 'all'; }
+      const q = (document.getElementById('adminSearchInput').value || '').toLowerCase();
+      const ev = document.getElementById('adminEventFilter').value;
+      const st = document.getElementById('adminStatusFilter').value;
+      const filtered = registrationsData.filter(r => (ev === 'all' || r.eventId === ev) && (st === 'all' || r.status === st) && (r.studentName.toLowerCase().includes(q) || r.rollNo.toLowerCase().includes(q)));
+      const tbody = document.getElementById('registrationsTableBody');
+      if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="8" class="text-center py-6 text-slate-500">No records.</td></tr>'; return; }
+      tbody.innerHTML = filtered.map(r =>
+        '<tr class="hover:bg-blue-50/50"><td class="px-4 py-3 font-mono text-[11px]">' + r.id + '</td><td class="px-4 py-3"><strong class="block text-[#143154]">' + r.studentName + '</strong><span class="font-mono text-[#1d4ed8]">' + r.rollNo + '</span></td><td class="px-4 py-3 max-w-xs truncate">' + r.eventTitle + '</td><td class="px-4 py-3">' + r.department + '</td><td class="px-4 py-3">' + r.type + '</td><td class="px-4 py-3"><select onchange="updateRegStatus(\'' + r.id + '\', this.value)" class="border border-slate-300 rounded px-2 py-1 text-[11px]"><option ' + (r.status === 'Confirmed' ? 'selected' : '') + '>Confirmed</option><option ' + (r.status === 'Pending' ? 'selected' : '') + '>Pending</option><option ' + (r.status === 'Waitlist' ? 'selected' : '') + '>Waitlist</option></select></td><td class="px-4 py-3"><button onclick="toggleAttendance(\'' + r.id + '\')" class="px-2 py-1 rounded text-[10px] font-bold ' + (r.attended ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600') + '">' + (r.attended ? 'Present' : 'Absent') + '</button></td><td class="px-4 py-3 text-right"><button onclick="deleteRegistration(\'' + r.id + '\')" class="text-rose-500"><i class="fa-solid fa-trash-can"></i></button></td></tr>'
+      ).join('');
+    }
+    function updateRegStatus(id, s) { const r = registrationsData.find(x => x.id === id); if (r) { r.status = s; saveData(); } }
+    function toggleAttendance(id) { const r = registrationsData.find(x => x.id === id); if (r) { r.attended = !r.attended; r.checkedInAt = r.attended ? new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : null; saveData(); renderAllViews(); } }
+    function deleteRegistration(id) { if (confirm('Remove registration?')) { registrationsData = registrationsData.filter(r => r.id !== id); saveData(); renderAllViews(); } }
+    function exportRegistrationsToCSV() {
+      let csv = 'data:text/csv;charset=utf-8,RegID,Name,RollNo,Event,Department,Status,Attended\n';
+      registrationsData.forEach(r => { csv += [r.id, '"' + r.studentName + '"', r.rollNo, '"' + r.eventTitle + '"', '"' + r.department + '"', r.status, r.attended ? 'Present' : 'Absent'].join(',') + '\n'; });
+      const a = document.createElement('a'); a.href = encodeURI(csv); a.download = 'SSGMCE_Registrations.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+
+    function openCreateEventModal() { document.getElementById('createEventModal').classList.remove('hidden'); }
+    function closeCreateEventModal() { document.getElementById('createEventModal').classList.add('hidden'); }
+    function handleCreateEventSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById('newEventTitle').value.trim();
+      eventsData.unshift({
+        id: 'evt-' + Date.now(), title, category: document.getElementById('newEventCategory').value, department: document.getElementById('newEventDept').value,
+        date: document.getElementById('newEventDate').value, endDate: document.getElementById('newEventDate').value, time: document.getElementById('newEventTime').value.trim(),
+        venue: document.getElementById('newEventVenue').value.trim(), image: '/assets/activities/itsadevsprint-ceremony.jpg',
+        description: document.getElementById('newEventDesc').value.trim(), organizer: document.getElementById('newEventOrganizer').value.trim(),
+        contact: 'events@ssgmce.ac.in', capacity: parseInt(document.getElementById('newEventCapacity').value, 10) || 100, registeredCount: 0, fee: 'Free', status: 'Registration Open',
+        rules: ['College ID mandatory'], schedule: [{ time: '10:00 AM', title: 'Commencement' }]
+      });
+      saveData(); closeCreateEventModal(); renderAllViews();
+    }
+    function openBroadcastModal() {
+      const sel = document.getElementById('broadcastEventSelect'); sel.innerHTML = '<option value="general">Campus Wide</option>';
+      eventsData.forEach(e => { const o = document.createElement('option'); o.value = e.id; o.textContent = e.title; sel.appendChild(o); });
+      document.getElementById('broadcastModal').classList.remove('hidden');
+    }
+    function closeBroadcastModal() { document.getElementById('broadcastModal').classList.add('hidden'); }
+    function handleBroadcastSubmit(e) {
+      e.preventDefault();
+      const evId = document.getElementById('broadcastEventSelect').value; const evt = eventsData.find(x => x.id === evId);
+      announcementsData.unshift({ id: 'ann-' + Date.now(), title: document.getElementById('broadcastTitle').value.trim(), priority: document.getElementById('broadcastPriority').value, targetEventId: evId, targetEventTitle: evt ? evt.title : 'Campus Wide', date: new Date().toISOString().split('T')[0], content: document.getElementById('broadcastContent').value.trim(), author: document.getElementById('broadcastAuthor').value.trim() });
+      saveData(); closeBroadcastModal(); renderAllViews();
+    }
+
+    function initScannerEventSelect() {
+      const s = document.getElementById('scannerEventSelect'); if (!s) return; s.innerHTML = '';
+      eventsData.forEach(e => { const o = document.createElement('option'); o.value = e.id; o.textContent = e.title + ' (' + e.date + ')'; s.appendChild(o); });
+      updateScannerStats();
+    }
+    function updateScannerStats() {
+      const s = document.getElementById('scannerEventSelect'); if (!s) return;
+      const regs = registrationsData.filter(r => r.eventId === s.value);
+      const present = regs.filter(r => r.attended).length;
+      const pct = regs.length ? Math.round((present / regs.length) * 100) : 0;
+      document.getElementById('scannerCountRegistered').textContent = regs.length; document.getElementById('scannerCountPresent').textContent = present;
+      document.getElementById('scannerCountPending').textContent = regs.length - present; document.getElementById('scannerTurnoutPercent').textContent = pct + '%';
+      document.getElementById('scannerProgressBar').style.width = pct + '%';
+      renderRecentCheckIns(regs);
+    }
+    function renderRecentCheckIns(regs) {
+      const list = document.getElementById('recentCheckInsList'); const att = regs.filter(r => r.attended);
+      list.innerHTML = att.length ? att.map(r => '<div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 flex justify-between text-xs"><div><strong>' + r.studentName + '</strong> <span class="font-mono text-slate-500">(' + r.rollNo + ')</span></div><span class="font-mono text-emerald-700 font-bold">' + (r.checkedInAt || '09:30 AM') + '</span></div>').join('') : '<div class="text-xs text-slate-500 py-3 text-center">No check-ins yet.</div>';
+    }
+    function quickScanStudent(roll) { document.getElementById('manualRollInput').value = roll; performCheckIn(); }
+    function performCheckIn() {
+      const roll = (document.getElementById('manualRollInput').value || '').trim().toUpperCase();
+      const evId = document.getElementById('scannerEventSelect').value;
+      const reg = registrationsData.find(r => r.rollNo === roll && r.eventId === evId);
+      if (!reg) { alert('Roll Number ' + roll + ' not registered for selected event.'); return; }
+      reg.attended = true; reg.checkedInAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); saveData();
+      document.getElementById('scanResultName').textContent = reg.studentName; document.getElementById('scanResultRoll').textContent = reg.rollNo + ' • ' + reg.department;
+      document.getElementById('scanResultEvent').textContent = reg.eventTitle; document.getElementById('scanResultTime').textContent = 'Checked in at ' + reg.checkedInAt;
+      document.getElementById('checkInResultCard').classList.remove('hidden');
+      updateScannerStats(); renderRegistrationsTable(); renderStudentDashboard();
+    }
+    function resetAttendanceForEvent() { const evId = document.getElementById('scannerEventSelect').value; registrationsData.forEach(r => { if (r.eventId === evId) { r.attended = false; r.checkedInAt = null; } }); saveData(); updateScannerStats(); renderRegistrationsTable(); renderStudentDashboard(); }
+
+    let deptChartInstance = null, catChartInstance = null;
+    function renderAnalyticsCharts() {
+      const depts = {}; registrationsData.forEach(r => { depts[r.department] = (depts[r.department] || 0) + 1; });
+      const c1 = document.getElementById('deptChart');
+      if (c1 && typeof Chart === 'function') { if (deptChartInstance) deptChartInstance.destroy(); deptChartInstance = new Chart(c1, { type: 'bar', data: { labels: Object.keys(depts), datasets: [{ data: Object.values(depts), backgroundColor: ['#1d4ed8', '#ea580c', '#143154', '#10b981', '#f59e0b', '#06b6d4'], borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } }); }
+      const cats = {}; eventsData.forEach(e => { cats[e.category] = (cats[e.category] || 0) + 1; });
+      const c2 = document.getElementById('categoryChart');
+      if (c2 && typeof Chart === 'function') { if (catChartInstance) catChartInstance.destroy(); catChartInstance = new Chart(c2, { type: 'doughnut', data: { labels: Object.keys(cats), datasets: [{ data: Object.values(cats), backgroundColor: ['#1d4ed8', '#ea580c', '#f59e0b', '#10b981', '#143154', '#e11d48'] }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } } }); }
+    }
+
+    function openVerifyModal() { document.getElementById('verifyModal').classList.remove('hidden'); }
+    function closeVerifyModal() { document.getElementById('verifyModal').classList.add('hidden'); }
+    function verifyCertificateById() {
+      const id = (document.getElementById('verifyCertInput').value || '').trim().toUpperCase();
+      const card = document.getElementById('verifyResultCard'); if (!id) return;
+      const m = registrationsData.find(r => r.certificateId && r.certificateId.toUpperCase() === id);
+      card.classList.remove('hidden');
+      if (m) {
+        card.className = 'rounded-xl border border-emerald-300 bg-emerald-50 p-4 space-y-1 text-xs';
+        card.innerHTML = '<div class="text-emerald-700 font-bold">AUTHENTIC ACADEMIC CERTIFICATE</div><div class="font-extrabold text-[#143154] text-base">' + m.studentName + '</div><div>Roll No: <strong class="font-mono text-emerald-700">' + m.rollNo + '</strong> &bull; ' + m.department + '</div><div>Event: <strong>' + m.eventTitle + '</strong></div>';
+      } else {
+        card.className = 'rounded-xl border border-rose-300 bg-rose-50 p-4 text-xs';
+        card.innerHTML = '<div class="text-rose-700 font-bold">RECORD NOT FOUND</div><p>ID "' + id + '" not found.</p>';
+      }
+    }
+
+    function openVivaModal() { document.getElementById('vivaModal').classList.remove('hidden'); }
+    function closeVivaModal() { document.getElementById('vivaModal').classList.add('hidden'); }
+    function openEditCollegeModal() { document.getElementById('inputCollegeName').value = collegeConfig.name; document.getElementById('inputUniversityName').value = collegeConfig.affiliation; document.getElementById('editCollegeModal').classList.remove('hidden'); }
+    function closeEditCollegeModal() { document.getElementById('editCollegeModal').classList.add('hidden'); }
+    function saveCollegeDetails() { collegeConfig.name = document.getElementById('inputCollegeName').value.trim(); collegeConfig.affiliation = document.getElementById('inputUniversityName').value.trim(); saveData(); updateCollegeHeader(); closeEditCollegeModal(); }
+    function updateCollegeHeader() {
+      const d = document.getElementById('collegeNameDisplay'); if (d) d.textContent = collegeConfig.name;
+      const a = document.getElementById('collegeAffiliationDisplay'); if (a && collegeConfig.affiliation) a.textContent = collegeConfig.affiliation;
+    }
+
+    function updateKPIs() {
+      const totalEvents = eventsData.length; let totalRegs = 0; eventsData.forEach(e => totalRegs += e.registeredCount);
+      const checked = registrationsData.filter(r => r.attended).length;
+      const rate = registrationsData.length ? ((checked / registrationsData.length) * 100).toFixed(1) : '94.8';
+      ['statHeroEvents', 'kpiOrgEvents'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = totalEvents; });
+      ['statHeroRegistrations', 'kpiOrgRegistrations'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = totalRegs; });
+      ['statHeroAttendance', 'kpiOrgTurnout'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = rate + '%'; });
+      const chk = document.getElementById('kpiOrgCheckedIn'); if (chk) chk.textContent = checked;
+    }
+
+    function renderAllViews() {
+      updateKPIs();
+      renderSSGMCEHomeBlocks();
+      renderDepartmentsSection();
+      renderHomeActivitiesPreview();
+      renderActivitiesGallery();
+      renderHomeLatestNews();
+      renderEventsList();
+      renderCalendar();
+      renderNotices();
+      renderStudentDashboard();
+      renderRegistrationsTable();
+      initScannerEventSelect();
+    }
+
+    setInterval(() => { const clk = document.getElementById('liveClock'); if (clk) clk.textContent = new Date().toLocaleTimeString(); }, 1000);
+    window.addEventListener('DOMContentLoaded', () => { initData(); renderAllViews(); });
+  </script>
+</body>
+</html>

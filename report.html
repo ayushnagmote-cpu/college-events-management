@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>Academic Project Report | SSGMCE College Events Management System</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="ssgmce-theme.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Bar -->
+  <div class="ssgmce-header-shell py-2.5 px-4 no-print">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+      <a href="index.html" class="font-bold text-white hover:text-amber-200 flex items-center gap-1.5">
+        <i class="fa-solid fa-arrow-left"></i> Back to SSGMCE Campus Pulse Portal
+      </a>
+      <button onclick="window.print()" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-[#ea580c] hover:bg-[#c2410c] text-white shadow flex items-center gap-2">
+        <i class="fa-solid fa-print"></i> Print Report / Save PDF
+      </button>
+    </div>
+  </div>
+
+  <main class="flex-grow py-8 px-4 sm:px-6 lg:px-8">
+    <article class="max-w-4xl mx-auto ssgmce-card rounded-3xl p-8 sm:p-14 space-y-10">
+
+      <!-- Title Page Header -->
+      <div class="text-center space-y-4 border-b border-slate-200 pb-10">
+        <div class="text-xs font-bold tracking-widest uppercase text-[#ea580c]">Shri Gajanan Shikshan Sanstha's &bull; Project Abstract &amp; Architecture Report</div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-[#143154] font-display">
+          COLLEGE EVENTS MANAGEMENT SYSTEM
+        </h1>
+        <p class="text-sm text-slate-600 font-medium">
+          Platform: <strong class="text-[#1d4ed8]">CAMPUS PULSE</strong> &bull; Centralized College Events, Registration &amp; Participation Tracking
+        </p>
+
+        <div class="max-w-lg mx-auto mt-6 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs space-y-1 text-slate-600">
+          <div><strong class="text-[#143154]">Department:</strong> Department of Computer Science &amp; Engineering</div>
+          <div><strong class="text-[#143154]">Institute:</strong> Shri Sant Gajanan Maharaj College of Engineering, Shegaon (Autonomous &bull; NAAC "A+")</div>
+          <div><strong class="text-[#143154]">University:</strong> Sant Gadge Baba Amravati University (SGBAU)</div>
+          <div><strong class="text-[#143154]">Academic Year:</strong> 2026 &bull; Estd. 1983</div>
+        </div>
+      </div>
+
+      <!-- Section 1: Abstract -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-extrabold text-[#143154] font-display flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-[#1d4ed8] text-white flex items-center justify-center text-xs">1</span>
+          PROJECT ABSTRACT
+        </h2>
+        <p class="text-sm text-slate-700 leading-relaxed text-justify">
+          College events play an important role in student engagement, communication, and overall campus life, but managing events through scattered notices, messages, and manual records can be time-consuming and may cause missed updates or scheduling conflicts. The proposed <strong>College Events Management System (Campus Pulse)</strong> is a centralized platform tailored for <strong>Shri Sant Gajanan Maharaj College of Engineering, Shegaon</strong> to simplify the planning, promotion, registration, and management of college events across all 7 academic departments. It enables students to view upcoming events, access event details, register online, and receive timely updates, while organizers can create events, manage registrations, publish announcements, and track participation.
+        </p>
+        <div class="p-3 bg-blue-50 rounded-xl border border-blue-200 text-xs text-[#143154]">
+          <strong>Keywords:</strong> College Events, SSGMCE, Event Management, Online Registration, Event Scheduling, Student Engagement, Announcements, Participation Tracking.
+        </div>
+      </section>
+
+      <!-- Section 2: Introduction -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-extrabold text-[#143154] font-display flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-[#1d4ed8] text-white flex items-center justify-center text-xs">2</span>
+          INTRODUCTION
+        </h2>
+        <p class="text-sm text-slate-700 leading-relaxed text-justify">
+          Colleges organize diverse academic and co-curricular activities such as Pursuit (national technical symposium), Parishkriti (national management &amp; cultural fest), international conferences (ICICGR), hands-on workshops, and inter-departmental sports tournaments. Bringing event information, online registration, digital QR passes, and attendance verification into one unified portal improves communication between students, faculty, and event organizers.
+        </p>
+      </section>
+
+      <!-- Section 3: Problem Statement -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-extrabold text-[#143154] font-display flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-[#1d4ed8] text-white flex items-center justify-center text-xs">3</span>
+          PROBLEM STATEMENT
+        </h2>
+        <p class="text-sm text-slate-700 leading-relaxed text-justify">
+          The traditional method of sharing event information through separate notices, messages, and manual spreadsheets leads to missed updates, venue scheduling conflicts, and difficulty tracking attendance and issuing verified certificates. A centralized portal organizes event details, registration, announcements, and participation tracking in one place.
+        </p>
+      </section>
+
+      <!-- Section 4: Objectives -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-extrabold text-[#143154] font-display flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-[#1d4ed8] text-white flex items-center justify-center text-xs">4</span>
+          OBJECTIVES OF THE PROJECT
+        </h2>
+        <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700">
+          <li>To provide a centralized platform for SSGMCE campus event information.</li>
+          <li>To allow students to filter events by category and department and view full itineraries.</li>
+          <li>To provide 1-click online registration with solo and team support and instant QR e-passes.</li>
+          <li>To allow organizers to publish events, manage registrations, and export CSV records.</li>
+          <li>To broadcast real-time notices and schedule updates across the campus.</li>
+          <li>To support gate attendance tracking and verifiable participation certificates.</li>
+        </ul>
+      </section>
+
+      <!-- Section 5 & 6: Modules -->
+      <section class="space-y-4">
+        <h2 class="text-xl font-extrabold text-[#143154] font-display flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-[#1d4ed8] text-white flex items-center justify-center text-xs">5 &amp; 6</span>
+          PROPOSED SYSTEM &amp; MAIN SYSTEM MODULES
+        </h2>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-[#143154] text-white uppercase font-semibold">
+              <tr>
+                <th class="p-3">Module</th>
+                <th class="p-3">Description</th>
+                <th class="p-3">Implemented Feature</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700 bg-white">
+              <tr>
+                <td class="p-3 font-bold text-[#143154]">Student Module</td>
+                <td class="p-3">Views upcoming events, accesses event details, registers online, and receives passes.</td>
+                <td class="p-3 text-[#1d4ed8] font-medium">Interactive catalog, modal details, online registration, QR ticket pass, and certificate download.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-[#143154]">Event Organizer Module</td>
+                <td class="p-3">Creates events, manages registrations, publishes announcements, and tracks participation.</td>
+                <td class="p-3 text-[#1d4ed8] font-medium">Organizer dashboard, registration approval table, CSV export, and attendance toggle.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-[#143154]">Event Management Module</td>
+                <td class="p-3">Supports planning, promotion, and scheduling across 7 SSGMCE departments.</td>
+                <td class="p-3 text-[#1d4ed8] font-medium">Monthly schedule timeline, category pills, department filters, and capacity meters.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-[#143154]">Announcements / Updates</td>
+                <td class="p-3">Shares timely event-related information with students and faculty.</td>
+                <td class="p-3 text-[#1d4ed8] font-medium">Live broadcast ticker and priority-tagged notice feed (Urgent, Schedule Change, Results).</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-[#143154]">Participation Tracking</td>
+                <td class="p-3">Tracks gate check-in and certifies genuine participation.</td>
+                <td class="p-3 text-[#1d4ed8] font-medium">QR check-in scanner simulator, roll-number lookup, live turnout KPIs, and certificate verifier.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 7: Basic Working Flow -->
+      <section class="space-y-4">
+        <h2 class="text-xl font-extrabold text-[#143154] font-display flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-[#1d4ed8] text-white flex items-center justify-center text-xs">7</span>
+          BASIC WORKING FLOW
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong class="text-[#1d4ed8] block mb-1">Step 1:</strong> Organizer creates and publishes an event on the portal.</div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong class="text-[#1d4ed8] block mb-1">Step 2:</strong> Students view upcoming events and full schedules.</div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong class="text-[#1d4ed8] block mb-1">Step 3:</strong> Interested students register online and receive a QR pass.</div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong class="text-[#1d4ed8] block mb-1">Step 4:</strong> Organizer manages registrations and exports CSV records.</div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong class="text-[#1d4ed8] block mb-1">Step 5:</strong> Organizer publishes announcements or schedule updates.</div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong class="text-[#1d4ed8] block mb-1">Step 6:</strong> Participation is verified at the gate scanner to unlock certificates.</div>
+        </div>
+      </section>
+
+      <!-- Section 8 & 9: Conclusion -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-extrabold text-[#143154] font-display flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-[#1d4ed8] text-white flex items-center justify-center text-xs">8 &amp; 9</span>
+          EXPECTED BENEFITS &amp; CONCLUSION
+        </h2>
+        <p class="text-sm text-slate-700 leading-relaxed text-justify">
+          Campus Pulse provides an organized, transparent, and accessible digital workflow for Shri Sant Gajanan Maharaj College of Engineering, Shegaon. By centralizing event discovery, online registration, digital passes, announcements, and attendance verification, it minimizes manual errors, prevents scheduling conflicts, and ensures timely issuance of verifiable academic certificates.
+        </p>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="ssgmce-footer py-6 border-t border-white/10 text-center text-xs text-slate-300 no-print space-y-1">
+    <div>&copy; 2026 SSGMCE Shegaon, Buldhana, Maharashtra. All Rights Reserved.</div>
+    <div class="text-[11px] text-slate-400">Developed by the Students of CSE Department, SSGMCE Shegaon &bull; principal@ssgmce.ac.in</div>
+  </footer>
+</body>
+</html>

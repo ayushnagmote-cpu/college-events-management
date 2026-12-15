@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>About SSGMCE, Vision &amp; Academics | Shri Sant Gajanan Maharaj College of Engineering</title>
+  <link rel="icon" href="/assets/ssgmce-original-logo.svg" type="image/svg+xml">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="ssgmce-theme.css">
+  <script src="seed-data.js"></script>
+  <script src="ssgmce-layout.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="ssgmce-shared-header"></div>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 flex-grow space-y-8 w-full">
+    <!-- Hero / At Glance -->
+    <section class="ssgmce-card rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#1d4ed8] border border-blue-200">
+          Established August 13, 1983 &bull; Autonomous Institution (AY 2026-27)
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#143154] font-display">
+          About Shri Sant Gajanan Maharaj College of Engineering, Shegaon
+        </h1>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Run by <strong>Shri Gajanan Shikshan Sanstha, Shegaon</strong>, SSGMCE is a premier Autonomous Engineering &amp; Management institution affiliated to <strong>Sant Gadge Baba Amravati University (SGBAU)</strong>, recognized by <strong>AICTE, New Delhi</strong>, and approved by <strong>DTE, Maharashtra State</strong>. Accredited with <strong>NAAC "A+" (CGPA 3.29, Dec 20, 2024)</strong>, NBA-accredited UG programs, ISO 9001:2015 certified, and IIC 4-Star Rated.
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs pt-1">
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3"><div class="text-lg font-black text-[#1d4ed8]">420 (+42 DSE)</div><div class="text-slate-600">UG B.Tech Intake</div></div>
+          <div class="bg-orange-50 border border-orange-200 rounded-xl p-3"><div class="text-lg font-black text-[#ea580c]">72 + 60</div><div class="text-slate-600">M.Tech &amp; MBA</div></div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3"><div class="text-lg font-black text-emerald-700">7 Centres</div><div class="text-slate-600">Ph.D. Research</div></div>
+          <div class="bg-slate-100 border border-slate-200 rounded-xl p-3"><div class="text-lg font-black text-[#143154]">CGPA 3.29</div><div class="text-slate-600">NAAC "A+" Grade</div></div>
+        </div>
+      </div>
+
+      <!-- Principal Speaks -->
+      <div class="lg:col-span-5 bg-gradient-to-br from-[#0a1d34] to-[#143154] text-white rounded-2xl p-6 space-y-3 shadow-lg">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Principal Speaks</div>
+        <h2 class="text-lg font-extrabold font-display" id="principalName">Dr. S. B. Somani</h2>
+        <p class="text-xs text-blue-200 font-semibold">Principal, SSGMCE, Shegaon</p>
+        <blockquote class="text-xs italic text-amber-200 border-l-2 border-[#ea580c] pl-3" id="principalQuote"></blockquote>
+        <p class="text-xs text-slate-200 leading-relaxed" id="principalBody"></p>
+      </div>
+    </section>
+
+    <!-- Vision, Mission, Core Values -->
+    <section id="vision" class="grid grid-cols-1 lg:grid-cols-12 gap-6"></section>
+
+    <!-- 7 Departments -->
+    <section id="departments" class="ssgmce-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-extrabold text-[#143154] font-display ssgmce-section-title">Academic Departments (7)</h2>
+        <p class="text-xs text-slate-500 mt-2">UG Choice Codes, PG M.Tech/MBA seats, Ph.D. Research Centres, and 2025-26 Placements.</p>
+      </div>
+      <div id="deptsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Leadership & HODs -->
+    <section id="contact" class="ssgmce-card rounded-3xl p-6 sm:p-8 space-y-5">
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-extrabold text-[#143154] font-display ssgmce-section-title">Leadership &amp; Heads of Departments</h2>
+      </div>
+      <div id="facultyGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <div id="ssgmce-shared-footer"></div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      window.SSGMCE_LAYOUT.init('about');
+      const inst = window.CEMS_SEED.OFFICIAL_INSTITUTION_DATA;
+      if (inst && inst.principalMessage) {
+        document.getElementById('principalName').textContent = inst.principalMessage.name;
+        document.getElementById('principalQuote').textContent = '"' + inst.principalMessage.quote + '"';
+        document.getElementById('principalBody').textContent = inst.principalMessage.body;
+      }
+      document.getElementById('vision').innerHTML = `
+        <div class="lg:col-span-6 ssgmce-card rounded-3xl p-6 space-y-4">
+          <h2 class="text-xl font-extrabold text-[#143154] font-display ssgmce-section-title">Our Vision &amp; Mission</h2>
+          <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs text-[#143154] leading-relaxed"><strong class="block text-[#1d4ed8] uppercase mb-1">Vision</strong>${inst.vision}</div>
+          <div class="space-y-2 text-xs text-slate-700"><strong class="block text-[#ea580c] uppercase">Mission</strong><ul class="list-disc list-inside space-y-1.5">${inst.mission.map(m => `<li>${m}</li>`).join('')}</ul></div>
+        </div>
+        <div class="lg:col-span-6 ssgmce-card rounded-3xl p-6 space-y-4">
+          <h2 class="text-xl font-extrabold text-[#143154] font-display ssgmce-section-title">Core Values &amp; Goals</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">${inst.coreValues.map(v => `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><strong class="text-[#143154] block">${v.title}</strong><span class="text-slate-600">${v.desc}</span></div>`).join('')}</div>
+          <div class="pt-2 border-t border-slate-200 text-xs"><strong class="text-[#143154] block mb-1.5">Institutional Goals:</strong><div class="flex flex-wrap gap-1.5">${inst.goals.map(g => `<span class="px-2.5 py-1 rounded-full bg-orange-50 text-[#ea580c] border border-orange-200 font-semibold text-[11px]">${g}</span>`).join('')}</div></div>
+        </div>`;
+      document.getElementById('deptsGrid').innerHTML = (window.CEMS_SEED.OFFICIAL_DEPARTMENTS || []).map(d => `
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between"><span class="w-10 h-10 rounded-xl bg-[#143154] text-amber-300 flex items-center justify-center"><i class="fa-solid ${d.icon}"></i></span><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-[#1d4ed8]">${d.short} &bull; ${d.code}</span></div>
+          <h3 class="text-base font-extrabold text-[#143154] font-display">${d.name}</h3>
+          <p class="text-[11px] font-semibold text-[#ea580c]">${d.programs}</p>
+          <p class="text-xs text-slate-600">${d.highlight}</p>
+        </div>`).join('');
+      document.getElementById('facultyGrid').innerHTML = (window.CEMS_SEED.FACULTY_LEADERSHIP || []).map(f => `
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#143154] to-[#1d4ed8] text-white font-extrabold flex items-center justify-center shrink-0">${f.initials}</div>
+          <div class="min-w-0"><div class="text-sm font-extrabold text-[#143154] truncate">${f.name}</div><div class="text-[11px] font-semibold text-[#ea580c] truncate">${f.role}</div><div class="text-[10px] font-mono text-slate-500 truncate">${f.email}</div></div>
+        </div>`).join('');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>Campus Facilities | SSGMCE Shegaon</title>
+  <link rel="icon" href="/assets/ssgmce-original-logo.svg" type="image/svg+xml">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="ssgmce-theme.css">
+  <script src="seed-data.js"></script>
+  <script src="ssgmce-layout.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="ssgmce-shared-header"></div>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 flex-grow space-y-8 w-full">
+    <section class="ssgmce-card rounded-3xl p-6 sm:p-8 space-y-3">
+      <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#1d4ed8] border border-blue-200">World-Class Infrastructure &bull; Shegaon Campus</span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-[#143154] font-display">SSGMCE Campus Facilities</h1>
+      <p class="text-sm text-slate-600">Comprehensive academic, residential, computing, library, and sports infrastructure supporting 3,000+ students.</p>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="ssgmce-card rounded-2xl p-6 space-y-2"><div class="text-2xl text-[#1d4ed8]"><i class="fa-solid fa-computer"></i></div><h3 class="text-lg font-extrabold text-[#143154]">Central Computing Facility</h3><p class="text-xs text-slate-600">High-speed campus networking, modern workstations, and Intel Unnati AI &amp; Deep Learning Lab.</p></div>
+      <div class="ssgmce-card rounded-2xl p-6 space-y-2"><div class="text-2xl text-[#ea580c]"><i class="fa-solid fa-book-open"></i></div><h3 class="text-lg font-extrabold text-[#143154]">Central Library</h3><p class="text-xs text-slate-600">Extensive print collection, IEEE/Springer digital library access, e-journals, and quiet reading rooms.</p></div>
+      <div class="ssgmce-card rounded-2xl p-6 space-y-2"><div class="text-2xl text-emerald-600"><i class="fa-solid fa-trophy"></i></div><h3 class="text-lg font-extrabold text-[#143154]">Sports Complex</h3><p class="text-xs text-slate-600">Cricket ground, athletics track, indoor courts, and Khelo India Games Gold Medal winning athletic facilities.</p></div>
+      <div class="ssgmce-card rounded-2xl p-6 space-y-2"><div class="text-2xl text-[#143154]"><i class="fa-solid fa-bed"></i></div><h3 class="text-lg font-extrabold text-[#143154]">Campus Hostels</h3><p class="text-xs text-slate-600">Safe, well-maintained residential hostels for boys and girls with dining and study amenities.</p></div>
+      <div class="ssgmce-card rounded-2xl p-6 space-y-2"><div class="text-2xl text-[#1d4ed8]"><i class="fa-solid fa-landmark"></i></div><h3 class="text-lg font-extrabold text-[#143154]">Administrative Office</h3><p class="text-xs text-slate-600">Student section, scholarship desk, examination cell, and ERP support.</p></div>
+      <div class="ssgmce-card rounded-2xl p-6 space-y-2"><div class="text-2xl text-[#ea580c]"><i class="fa-solid fa-microphone-lines"></i></div><h3 class="text-lg font-extrabold text-[#143154]">Auditorium &amp; Seminar Halls</h3><p class="text-xs text-slate-600">Audio-visual conference halls, Main Auditorium, and Open Air Amphitheatre for fests and symposiums.</p></div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="ssgmce-card rounded-2xl overflow-hidden"><img src="/assets/activities/ai-lab-session-1.jpg" alt="Computing Facility" class="w-full h-60 object-cover"><div class="p-4 text-xs font-bold text-[#143154]">Central Computing &amp; AI Lab Facility</div></div>
+      <div class="ssgmce-card rounded-2xl overflow-hidden"><img src="/assets/activities/seminar-hall-gathering.jpg" alt="Seminar Hall" class="w-full h-60 object-cover"><div class="p-4 text-xs font-bold text-[#143154]">SSGMCE Seminar Hall &amp; Student Auditorium</div></div>
+    </section>
+  </main>
+
+  <div id="ssgmce-shared-footer"></div>
+  <script>window.addEventListener('DOMContentLoaded', () => window.SSGMCE_LAYOUT.init('facilities'));</script>
+</body>
+</html>

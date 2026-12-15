@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>Student Portal | SSGMCE Campus Pulse</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="ssgmce-theme.css">
+  <script src="seed-data.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- SSGMCE HEADER SHELL + WHITE NAVBAR -->
+  <header class="sticky top-0 z-50">
+    <div class="ssgmce-header-shell border-b border-white/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <img src="/assets/ssgmce-original-logo.svg" alt="SSGMCE" class="w-8 h-8 rounded bg-white p-0.5">
+          <div>
+            <span class="text-[11px] font-semibold text-orange-200/95">Shri Gajanan Shikshan Sanstha's</span>
+            <span class="font-extrabold font-display text-white block sm:inline sm:ml-2">Shri Sant Gajanan Maharaj College of Engineering, Shegaon</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="px-2 py-0.5 rounded bg-white/95 flex items-center"><img src="/assets/naac-aplus.png" alt="NAAC A+" class="h-6 w-auto"></div>
+          <a href="https://www.ssgmce.ac.in/" target="_blank" rel="noopener" class="ssgmce-quick-pill px-2.5 py-0.5 rounded-full text-[11px] font-semibold">ssgmce.ac.in ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ssgmce-navbar">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#143154] to-[#1d4ed8] flex items-center justify-center text-white text-base shadow">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <span class="text-base font-extrabold font-display text-[#143154]">CAMPUS<span class="text-[#d96b27]">PULSE</span></span>
+            <span class="text-[11px] text-slate-500 block leading-none">Student Event Portal</span>
+          </div>
+        </a>
+
+        <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-semibold">
+          <a href="index.html" class="px-3 py-1.5 rounded-lg text-slate-700 hover:text-[#1d4ed8] hover:bg-slate-100 transition-colors">
+            <i class="fa-solid fa-compass mr-1"></i> Explore Events
+          </a>
+          <a href="student-portal.html" class="px-3 py-1.5 rounded-lg text-[#1d4ed8] bg-blue-50 border-b-2 border-[#ea580c] font-bold">
+            <i class="fa-solid fa-ticket mr-1"></i> My Passes &amp; Certs
+          </a>
+          <a href="organizer.html" class="px-3 py-1.5 rounded-lg text-slate-700 hover:text-[#1d4ed8] hover:bg-slate-100 transition-colors">
+            <i class="fa-solid fa-sliders mr-1"></i> Organizer Hub
+          </a>
+          <a href="verify.html" class="px-3 py-1.5 rounded-lg text-amber-800 bg-amber-50 border border-amber-200 hover:bg-amber-100">
+            <i class="fa-solid fa-award mr-1 text-[#ea580c]"></i> Verify Cert
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow space-y-8 w-full">
+
+    <!-- Profile Banner -->
+    <div class="ssgmce-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-5">
+        <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-[#143154] to-[#1d4ed8] flex items-center justify-center text-3xl font-bold text-white shadow-lg">
+          RP
+        </div>
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <h1 class="text-2xl font-extrabold text-[#143154] font-display">Rohit Pawar</h1>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">Enrolled Student</span>
+          </div>
+          <p class="text-xs text-slate-600">
+            Roll No: <span class="text-[#1d4ed8] font-mono font-bold">23CS101</span> &bull;
+            Department: <span class="text-slate-900 font-semibold">Computer Science and Engineering</span> &bull;
+            Year: <span class="text-slate-900 font-semibold">3rd Year B.Tech</span>
+          </p>
+          <p class="text-xs text-slate-500">Shri Sant Gajanan Maharaj College of Engineering, Shegaon (Autonomous &bull; SGBAU)</p>
+        </div>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="flex items-center gap-3 w-full md:w-auto">
+        <div class="bg-blue-50 border border-blue-200 rounded-2xl px-5 py-3 text-center flex-1 md:flex-initial">
+          <div class="text-2xl font-black text-[#1d4ed8] font-display" id="myRegCount">3</div>
+          <div class="text-[10px] text-slate-600 font-bold uppercase mt-0.5">Registered Events</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-5 py-3 text-center flex-1 md:flex-initial">
+          <div class="text-2xl font-black text-emerald-600 font-display" id="myAttendedCount">2</div>
+          <div class="text-[10px] text-slate-600 font-bold uppercase mt-0.5">Attended &amp; Verified</div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl px-5 py-3 text-center flex-1 md:flex-initial">
+          <div class="text-2xl font-black text-[#ea580c] font-display" id="myCertCount">2</div>
+          <div class="text-[10px] text-slate-600 font-bold uppercase mt-0.5">Certificates Earned</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Registrations & Passes Section -->
+    <div class="ssgmce-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-[#143154] font-display ssgmce-section-title">
+            My Registered Campus Events
+          </h2>
+          <p class="text-xs text-slate-500 mt-2">Present your digital QR pass at the SSGMCE entrance gate for instant attendance verification.</p>
+        </div>
+        <a href="index.html" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1d4ed8] hover:bg-[#1e40af] text-white transition-colors flex items-center gap-1.5 shadow w-fit">
+          <i class="fa-solid fa-plus"></i> Register for New Event
+        </a>
+      </div>
+
+      <div id="myPassesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </div>
+
+  </main>
+
+  <!-- DIGITAL PASS MODAL -->
+  <div id="passModal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl p-6 space-y-4 text-slate-800">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 class="text-base font-extrabold text-[#143154] font-display">Official SSGMCE Digital Event Pass</h3>
+        <button onclick="closePassModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="ticketContainer" class="relative rounded-2xl bg-gradient-to-b from-[#0a1d34] to-[#143154] border border-[#1d4ed8]/40 p-5 space-y-4 shadow-xl text-slate-100">
+        <div class="ticket-cutout-left"></div>
+        <div class="ticket-cutout-right"></div>
+        <div class="flex items-center justify-between border-b border-dashed border-white/20 pb-3">
+          <div>
+            <div class="text-xs font-bold text-amber-200 uppercase tracking-wider">SSGMCE SHEGAON</div>
+            <div class="text-[10px] text-blue-200">Official Admit One Campus Pass</div>
+          </div>
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">VERIFIED TICKET</span>
+        </div>
+        <div>
+          <div class="text-lg font-black text-white font-display" id="modalTicketTitle">Pursuit 2026</div>
+          <div class="text-xs text-amber-300 font-semibold" id="modalTicketDept">Dept of CSE</div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-xs bg-black/25 p-3 rounded-xl border border-white/10">
+          <div><span class="text-blue-200 block text-[10px] uppercase">Attendee Name</span><strong class="text-white text-sm" id="modalTicketName">Rohit Pawar</strong></div>
+          <div><span class="text-blue-200 block text-[10px] uppercase">Roll Number</span><strong class="font-mono text-amber-300 text-sm" id="modalTicketRoll">23CS101</strong></div>
+          <div><span class="text-blue-200 block text-[10px] uppercase">Date &amp; Time</span><span class="text-slate-100" id="modalTicketTime">2026-03-20</span></div>
+          <div><span class="text-blue-200 block text-[10px] uppercase">Venue</span><span class="text-slate-100" id="modalTicketVenue">Main Auditorium</span></div>
+        </div>
+        <div class="flex items-center justify-between gap-4 pt-2 border-t border-dashed border-white/20">
+          <div>
+            <div class="text-[10px] text-blue-200 font-semibold uppercase">Security QR Pass Code</div>
+            <div class="text-xs font-mono font-bold text-white" id="modalTicketCode">PASS-EVT1-23CS101</div>
+          </div>
+          <div class="w-16 h-16 bg-white p-1 rounded-lg flex items-center justify-center shrink-0">
+            <div id="modalTicketQr"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button onclick="closePassModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Close</button>
+        <button onclick="window.print()" class="px-5 py-2 rounded-xl text-xs font-bold bg-[#1d4ed8] hover:bg-[#1e40af] text-white shadow flex items-center gap-1.5">
+          <i class="fa-solid fa-print"></i> Print Ticket (PDF)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE MODAL -->
+  <div id="certModal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full border border-slate-200 shadow-2xl p-6 space-y-4 text-slate-800">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 class="text-base font-extrabold text-[#143154] font-display flex items-center gap-2">
+          <i class="fa-solid fa-award text-[#ea580c]"></i> Verified Certificate of Participation
+        </h3>
+        <button onclick="closeCertModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="certContainer" class="bg-gradient-to-br from-amber-50 via-white to-blue-50 border-4 border-double border-amber-600/70 rounded-2xl p-8 text-center space-y-4 relative shadow-inner">
+        <div class="space-y-1">
+          <div class="text-[11px] font-bold text-[#ea580c] uppercase tracking-widest">Shri Gajanan Shikshan Sanstha's</div>
+          <div class="text-sm uppercase tracking-wider text-[#143154] font-extrabold">Shri Sant Gajanan Maharaj College of Engineering, Shegaon</div>
+          <div class="text-[10px] text-slate-500">Autonomous Institution &bull; NAAC "A+" Accredited &bull; Affiliated to SGBAU, Amravati</div>
+          <div class="text-2xl font-black font-display text-[#143154] tracking-wide uppercase pt-2">Certificate of Participation</div>
+          <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-[#ea580c] to-transparent mx-auto"></div>
+        </div>
+
+        <p class="text-xs text-slate-600 italic pt-1">This is officially certified that</p>
+        <div class="text-2xl font-black text-[#1d4ed8] font-display" id="modalCertName">Rohit Pawar</div>
+
+        <p class="text-xs text-slate-700 max-w-xl mx-auto leading-relaxed">
+          bearing Roll No. <strong class="text-[#143154] font-mono" id="modalCertRoll">23CS101</strong> of
+          <span class="text-[#143154] font-bold">Computer Science and Engineering</span>,
+          has successfully participated in:
+        </p>
+
+        <div class="text-base font-extrabold text-[#143154] bg-white border border-amber-300 rounded-xl py-2 px-5 inline-block shadow-sm" id="modalCertEvent">
+          Pursuit 2026: National Tech Symposium &amp; Hackathon
+        </div>
+
+        <div class="pt-6 border-t border-slate-200 grid grid-cols-3 gap-4 text-xs items-end">
+          <div><div class="font-serif italic text-slate-700 text-sm">Dr. J. M. Patil</div><div class="w-28 h-px bg-slate-400 mx-auto"></div><span class="text-[10px] text-slate-500 uppercase font-bold">Faculty Coordinator</span></div>
+          <div><div class="w-12 h-12 bg-white p-0.5 rounded-lg mx-auto border border-slate-200 shadow-sm flex items-center justify-center"><div id="modalCertQr"></div></div><div class="text-[9px] font-mono text-[#ea580c] font-bold mt-1" id="modalCertId">ID: CERT-2026-101</div></div>
+          <div><div class="font-serif italic text-slate-700 text-sm">Dr. S. B. Somani</div><div class="w-28 h-px bg-slate-400 mx-auto"></div><span class="text-[10px] text-slate-500 uppercase font-bold">Principal, SSGMCE</span></div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button onclick="closeCertModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Close</button>
+        <button onclick="window.print()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#ea580c] hover:bg-[#c2410c] text-white shadow flex items-center gap-1.5">
+          <i class="fa-solid fa-print"></i> Print / Download Certificate (PDF)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="ssgmce-footer py-6 border-t border-white/10 text-center text-xs text-slate-300 space-y-1">
+    <div>&copy; 2026 SSGMCE Shegaon, Buldhana, Maharashtra. All Rights Reserved.</div>
+    <div class="text-[11px] text-slate-400">Developed by the Students of CSE Department, SSGMCE Shegaon &bull; principal@ssgmce.ac.in</div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'cems_registrations';
+    const EVENTS_KEY = 'cems_events';
+
+    const seeded = window.CEMS_SEED ? window.CEMS_SEED.ensureSeeded(false) : { events: [], registrations: [] };
+    let regs = seeded.registrations;
+    let events = seeded.events;
+
+    function renderPortal() {
+      const myRoll = '23CS101';
+      const myRegs = regs.filter(r => r.rollNo === myRoll);
+
+      document.getElementById('myRegCount').textContent = myRegs.length;
+      const attended = myRegs.filter(r => r.attended).length;
+      document.getElementById('myAttendedCount').textContent = attended;
+      document.getElementById('myCertCount').textContent = attended;
+
+      const grid = document.getElementById('myPassesGrid');
+      if (myRegs.length === 0) {
+        grid.innerHTML = '<div class="col-span-full text-center py-10 text-slate-500">You have not registered for any events yet.</div>';
+        return;
+      }
+
+      grid.innerHTML = myRegs.map(reg => {
+        const evt = events.find(e => e.id === reg.eventId);
+        return `
+          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-4 hover:border-[#1d4ed8]/40 transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${reg.attended ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-blue-100 text-[#1d4ed8] border border-blue-200'}">
+                ${reg.attended ? 'Attended & Verified' : 'Confirmed Registration'}
+              </span>
+              <span class="text-xs font-mono text-slate-500">${reg.id}</span>
+            </div>
+
+            <div>
+              <h3 class="text-lg font-extrabold text-[#143154] font-display">${reg.eventTitle}</h3>
+              <p class="text-xs text-slate-600 mt-1">${evt ? evt.date + ' • ' + evt.venue : 'SSGMCE Campus'}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-3">
+              <button onclick="openPass('${reg.id}')" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1d4ed8] hover:bg-[#1e40af] text-white shadow flex items-center gap-1.5">
+                <i class="fa-solid fa-qrcode"></i> View Digital Pass
+              </button>
+
+              ${reg.attended ? `
+                <button onclick="openCert('${reg.id}')" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#ea580c] hover:bg-[#c2410c] text-white shadow flex items-center gap-1.5">
+                  <i class="fa-solid fa-award"></i> Certificate
+                </button>
+              ` : `
+                <button onclick="simulateCheckIn('${reg.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200">
+                  <i class="fa-solid fa-check"></i> Test Check-In
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openPass(regId) {
+      const reg = regs.find(r => r.id === regId);
+      if (!reg) return;
+      const evt = events.find(e => e.id === reg.eventId);
+
+      document.getElementById('modalTicketTitle').textContent = reg.eventTitle;
+      document.getElementById('modalTicketDept').textContent = reg.department;
+      document.getElementById('modalTicketName').textContent = reg.studentName;
+      document.getElementById('modalTicketRoll').textContent = reg.rollNo;
+      document.getElementById('modalTicketTime').textContent = (evt ? evt.date : '2026') + ' @ ' + (evt ? evt.time : '09:30 AM');
+      document.getElementById('modalTicketVenue').textContent = evt ? evt.venue : 'Auditorium';
+      document.getElementById('modalTicketCode').textContent = reg.ticketCode;
+
+      const qr = document.getElementById('modalTicketQr');
+      qr.innerHTML = '';
+      if (typeof QRCode === 'function') {
+        new QRCode(qr, { text: reg.ticketCode + '|' + reg.rollNo, width: 56, height: 56 });
+      }
+      document.getElementById('passModal').classList.remove('hidden');
+    }
+
+    function closePassModal() { document.getElementById('passModal').classList.add('hidden'); }
+
+    function openCert(regId) {
+      const reg = regs.find(r => r.id === regId);
+      if (!reg) return;
+
+      document.getElementById('modalCertName').textContent = reg.studentName;
+      document.getElementById('modalCertRoll').textContent = reg.rollNo;
+      document.getElementById('modalCertEvent').textContent = reg.eventTitle;
+      document.getElementById('modalCertId').textContent = 'ID: ' + reg.certificateId;
+
+      const qr = document.getElementById('modalCertQr');
+      qr.innerHTML = '';
+      if (typeof QRCode === 'function') {
+        new QRCode(qr, { text: 'VERIFIED:' + reg.certificateId + '|' + reg.studentName, width: 44, height: 44 });
+      }
+      document.getElementById('certModal').classList.remove('hidden');
+    }
+
+    function closeCertModal() { document.getElementById('certModal').classList.add('hidden'); }
+
+    function simulateCheckIn(regId) {
+      const reg = regs.find(r => r.id === regId);
+      if (reg) {
+        reg.attended = true;
+        reg.checkedInAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(regs));
+        renderPortal();
+        alert('Check-in marked for ' + reg.studentName + '! Certificate is now unlocked.');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', renderPortal);
+  </script>
+</body>
+</html>
